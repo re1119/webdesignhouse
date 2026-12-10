@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore — ReWeb</title>
+<meta name="description" content="Filter the catalog by industry, style and platform.">
+<meta name="theme-color" content="#F7F7F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=JetBrains+Mono&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reweb.css">
+</head>
+<body data-page="explore">
+<header class="nav"><div class="wrap"><a class="logo" href="./">ReWeb</a><nav aria-label="Main"><ul><li><a class="link" href="explore.html" aria-current=page>Explore</a></li><li><a class="link" href="colors.html">Colors</a></li><li><a class="link" href="assets.html">Assets</a></li><li><a class="link" href="basket.html">Prompt bag (<span data-bag-count>0</span>)</a></li></ul></nav></div></header>
+<main class="section" style="border-top:0;padding-top:72px"><div class="wrap">
+  <div class="head"><h1>Explore</h1><span class="mono" data-stat></span></div>
+  <div style="margin-bottom:40px"><form class="search" data-search role="search">
+  <label class="sr" for="q">Search</label>
+  <input id="q" name="q" autocomplete="off" placeholder="Brand name or hex code">
+  <div class="mode" aria-label="Search by"><button type="button" data-mode="brand" aria-pressed="true">Brand</button><button type="button" data-mode="color" aria-pressed="false">Color</button></div>
+  <button class="go" type="submit" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7.5" stroke="#022016" stroke-width="2.2"/><path d="M20.5 20.5l-4-4" stroke="#022016" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</form></div>
+  <div class="facets" data-facets></div>
+  <div class="resultbar" data-resultbar></div>
+  <div data-grid></div>
+</div></main>
+<footer class="foot"><div class="wrap"><span class="mono">ReWeb, a personal catalog of well-designed sites by 子芸</span><span class="mono">Data lives in data/*.json</span></div></footer>
+<script src="js/reweb.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReWeb — find your next palette</title>
+<meta name="description" content="A personal catalog of well-designed brand websites: palette, type, audience and style for each site.">
+<meta name="theme-color" content="#F7F7F7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=JetBrains+Mono&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reweb.css">
+</head>
+<body data-page="home">
+<header class="nav"><div class="wrap"><a class="logo" href="./">ReWeb</a><nav aria-label="Main"><ul><li><a class="link" href="explore.html">Explore</a></li><li><a class="link" href="colors.html">Colors</a></li><li><a class="link" href="assets.html">Assets</a></li><li><a class="link" href="basket.html">Prompt bag (<span data-bag-count>0</span>)</a></li></ul></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Find your next palette.</h1>
+    <p class="lede">Brand sites worth borrowing from, each filed with its colors, type, audience and style.</p>
+    <form class="search" data-search role="search">
+  <label class="sr" for="q">Search</label>
+  <input id="q" name="q" autocomplete="off" placeholder="Brand name or hex code">
+  <div class="mode" aria-label="Search by"><button type="button" data-mode="brand" aria-pressed="true">Brand</button><button type="button" data-mode="color" aria-pressed="false">Color</button></div>
+  <button class="go" type="submit" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7.5" stroke="#022016" stroke-width="2.2"/><path d="M20.5 20.5l-4-4" stroke="#022016" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+</form>
+    <p class="mono stat" data-stat></p>
+  </div>
+  <div class="stage"><svg viewBox="0 0 560 480" role="img" aria-label="A clay sprout character with a leaf on its head, using a pipette to drop yellow paint onto a patch of clay grass, beside a palette card and a type specimen">
+<defs>
+  <radialGradient id="clay" cx="35%" cy="28%" r="78%"><stop offset="0" stop-color="#FCF8F2"/><stop offset=".55" stop-color="#E9DFD3"/><stop offset="1" stop-color="#C9B6A0"/></radialGradient>
+  <radialGradient id="leaf" cx="30%" cy="30%" r="85%"><stop offset="0" stop-color="#C6CFA8"/><stop offset="1" stop-color="#7E9472"/></radialGradient>
+  <radialGradient id="yel" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF7B0"/><stop offset=".6" stop-color="#F6E016"/><stop offset="1" stop-color="#CDB800"/></radialGradient>
+  <filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 .32  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .14 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
+  <filter id="soft" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="275" cy="442" rx="230" ry="16" fill="#022016" opacity=".07" filter="url(#soft)"/>
+<!-- type specimen, leaning at the back -->
+<ellipse cx="112" cy="372" rx="52" ry="6" fill="#022016" opacity=".08" filter="url(#soft)"/>
+<g transform="translate(56 282) rotate(-9)"><rect width="108" height="80" rx="4" fill="#FFFFFF" stroke="#E5E5E0"/><text x="16" y="52" font-family="Instrument Serif, Georgia, serif" font-size="46" fill="#022016">Aa</text><text x="16" y="69" font-family="JetBrains Mono, monospace" font-size="8" fill="#022016" opacity=".5">Serif 400</text></g>
+<!-- palette card -->
+<ellipse cx="462" cy="394" rx="58" ry="6" fill="#022016" opacity=".08" filter="url(#soft)"/>
+<g transform="translate(404 214) rotate(7)"><rect width="112" height="172" rx="4" fill="#FFFFFF" stroke="#E5E5E0"/>
+  <rect x="10" y="10" width="92" height="30" rx="2" fill="#F6E016"/><rect x="10" y="44" width="92" height="30" rx="2" fill="#EED6C8"/><rect x="10" y="78" width="92" height="30" rx="2" fill="#083D2A"/><rect x="10" y="112" width="92" height="30" rx="2" fill="#022016"/>
+  <text x="10" y="160" font-family="JetBrains Mono, monospace" font-size="8" fill="#022016" opacity=".5">Palette 04</text></g>
+<!-- scattered clay swatches -->
+<circle cx="124" cy="226" r="14" fill="#EED6C8"/><circle cx="119" cy="221" r="4" fill="#FFFFFF" opacity=".55"/>
+<circle cx="182" cy="150" r="8" fill="url(#yel)"/>
+<circle cx="498" cy="128" r="10" fill="#083D2A"/><circle cx="495" cy="125" r="3" fill="#FFFFFF" opacity=".35"/>
+<!-- clay grass patch -->
+<ellipse cx="252" cy="420" rx="172" ry="30" fill="url(#clay)" filter="url(#grain)"/>
+<path d="M106 414q3-24 12-34q-1 18-3 34z M122 410q4-16 14-22q-4 12-6 22z M392 410q2-22 10-30q0 16-2 30z M408 414q4-14 13-19q-4 10-6 19z M150 418q1-14 7-20q0 10-1 20z" fill="url(#leaf)"/>
+<!-- drop target -->
+<g id="target"><ellipse cx="376" cy="402" rx="18" ry="8" fill="url(#yel)"/></g>
+<!-- character -->
+<ellipse cx="252" cy="410" rx="78" ry="9" fill="#022016" opacity=".12" filter="url(#soft)"/>
+<ellipse cx="222" cy="402" rx="20" ry="10" fill="url(#clay)"/><ellipse cx="282" cy="402" rx="20" ry="10" fill="url(#clay)"/>
+<ellipse cx="176" cy="334" rx="15" ry="24" transform="rotate(20 176 334)" fill="url(#clay)"/>
+<ellipse cx="250" cy="316" rx="82" ry="88" fill="url(#clay)" filter="url(#grain)"/>
+<g id="sprout">
+  <path d="M250 230C250 212 254 199 262 189" stroke="#7E9472" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M262 189c14-16 38-14 44 0c-14 12-34 12-44 0z" fill="url(#leaf)"/>
+  <path d="M259 193c-14-14-34-10-38 4c14 10 30 8 38-4z" fill="url(#leaf)"/>
+</g>
+<ellipse class="eye" cx="226" cy="306" rx="5.5" ry="7" fill="#022016"/><ellipse class="eye" cx="272" cy="306" rx="5.5" ry="7" fill="#022016"/>
+<path d="M239 333q10 8 20 0" stroke="#022016" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<ellipse cx="208" cy="326" rx="11" ry="6" fill="#EEB9A3" opacity=".7"/><ellipse cx="290" cy="326" rx="11" ry="6" fill="#EEB9A3" opacity=".7"/>
+<!-- pipette -->
+<g transform="translate(330 250) rotate(-28)">
+  <ellipse cx="6" cy="-6" rx="11" ry="14" fill="#022016"/>
+  <rect x="-2" y="4" width="16" height="7" rx="2" fill="#0F2E24"/>
+  <rect x="1" y="10" width="10" height="64" rx="5" fill="#FFFFFF" fill-opacity=".8" stroke="#022016" stroke-opacity=".25"/>
+  <rect x="3" y="42" width="6" height="30" rx="3" fill="#F6E016"/>
+  <path d="M2.5 72h7L6 84z" fill="#FFFFFF" stroke="#022016" stroke-opacity=".25"/>
+</g>
+<ellipse cx="320" cy="282" rx="15" ry="24" transform="rotate(-42 320 282)" fill="url(#clay)"/>
+<path id="drop" d="M375 328q6 9 0 14q-6-5 0-14z" fill="#F6E016"/>
+</svg>
+</div>
+</div></section>
+<section class="section" aria-labelledby="na"><div class="wrap">
+  <div class="head"><h2 id="na">New arrivals</h2><span class="mono" data-stat></span></div>
+  <div class="tabs" role="tablist" data-tabs></div>
+  <div class="grid" data-grid></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><span class="mono">ReWeb, a personal catalog of well-designed sites by 子芸</span><span class="mono">Data lives in data/*.json</span></div></footer>
+<script src="js/reweb.js"></script>
+</body>
+</html>

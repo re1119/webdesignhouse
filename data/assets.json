@@ -1,0 +1,8 @@
+[
+  { "id": "phosphor", "name": "Phosphor Icons", "type": "Icons", "license": "MIT", "url": "https://phosphoricons.com/", "goodFor": ["系學會公告", "記帳 app"] },
+  { "id": "lucide", "name": "Lucide", "type": "Icons", "license": "ISC", "url": "https://lucide.dev/", "goodFor": ["書展網站"] },
+  { "id": "undraw", "name": "unDraw", "type": "Illustrations", "license": "unDraw License", "url": "https://undraw.co/", "goodFor": ["系學會公告"] },
+  { "id": "open-peeps", "name": "Open Peeps", "type": "Illustrations", "license": "CC0", "url": "https://www.openpeeps.com/", "goodFor": ["記帳 app"] },
+  { "id": "jf-open-huninn", "name": "jf open 粉圓", "type": "Fonts", "license": "SIL OFL 1.1", "url": "https://github.com/justfont/open-huninn-font", "goodFor": ["系學會公告"] },
+  { "id": "unsplash", "name": "Unsplash", "type": "Photos", "license": "Unsplash License", "url": "https://unsplash.com/", "goodFor": ["書展網站"] }
+]

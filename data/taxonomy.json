@@ -1,0 +1,6 @@
+{
+  "industries": ["Portfolio", "Productivity", "Inspiration", "Software", "Airline", "Travel", "Publishing & libraries", "Health startups", "Events"],
+  "styles": ["3D clay", "Whitespace", "Minimal", "Monochrome", "Dark", "Product shots", "Big search"],
+  "platforms": ["Web", "App"],
+  "assetTypes": ["Icons", "Illustrations", "Fonts", "Photos"]
+}
