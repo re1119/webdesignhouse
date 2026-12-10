@@ -10,6 +10,7 @@ ReWeb：子芸的設計素材目錄，網址 https://re1119.github.io/webdesignh
 | `brand.html?id=` | 單一網站說明頁：配色（點擊複製）、字體、客群、風格、特效、我喜歡的地方 |
 | `colors.html` | 所有收錄顏色，點一個色看主色接近的網站 |
 | `assets.html` | 圖示、插圖、字體、照片，附授權與用途；下方是海報牆 |
+| `portfolio.html` | 作品集，讀 `data/works.json` |
 | `basket.html` | 提示詞籃：自動組成給 AI 的提示詞（存在這台瀏覽器裡） |
 | `404.html` | 找不到頁面 |
 

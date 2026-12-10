@@ -1,0 +1,24 @@
+[
+  {
+    "id": "noicenocow",
+    "title": "冰上沒有牛",
+    "subtitle": "Nordic book fair quest",
+    "year": 2026,
+    "role": "Design and build",
+    "summary": "A mobile web game for a Nordic picture-book fair: visitors find elf bookmarks in the exhibition, read a page, and answer to unlock each elf.",
+    "tags": ["Mobile web", "Game", "Book fair"],
+    "url": "https://re1119.github.io/lis_noicenocow.2026/",
+    "palette": ["#F9F6F0", "#022016", "#BCD3E6", "#F6E016"]
+  },
+  {
+    "id": "reweb",
+    "title": "ReWeb",
+    "subtitle": "This catalog",
+    "year": 2026,
+    "role": "Design and build",
+    "summary": "A personal catalog of well-designed brand sites, filed like library records: palette, type, audience and style.",
+    "tags": ["Catalog", "Design system"],
+    "url": "https://re1119.github.io/webdesignhouse/",
+    "palette": ["#F7F7F7", "#022016", "#E9DFD3", "#CAD2B0"]
+  }
+]

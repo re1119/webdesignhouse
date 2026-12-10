@@ -97,7 +97,7 @@
   const BAG = 'reweb.bag';
   const bagGet = () => { try { const v = JSON.parse(localStorage.getItem(BAG) || '[]'); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch { return []; } };
   const bagSet = ids => { try { localStorage.setItem(BAG, JSON.stringify([...new Set(ids)])); } catch { /* storage unavailable */ } navCount(); };
-  function navCount() { const el = $('[data-bag-count]'); if (el) el.textContent = bagGet().length; }
+  function navCount() { const el = $('[data-bag-count]'); if (!el) return; const n = bagGet().length; el.textContent = n; el.toggleAttribute('data-zero', n === 0); const a = el.closest('a'); if (a) a.setAttribute('aria-label', `Prompt bag, ${n} site${n === 1 ? '' : 's'}`); }
 
   let toastT;
   function toast(msg) {
@@ -172,10 +172,24 @@
     if (stat) stat.textContent = `${brands.length} sites collected`;
     const plus = '<svg class="pl" viewBox="0 0 14 14"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
     const check = '<svg class="ck" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    facets.innerHTML = groups.map(g => `<div class="facet"><h2>${esc(g.label)}</h2><div class="pills">${g.vals.map(v => {
+    const chev = '<svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    facets.innerHTML = groups.map(g => `<div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-haspopup="true" data-dd="${esc(g.key)}">${esc(g.label)}<span class="cnt" data-cnt></span>${chev}</button>
+      <div class="dd-menu" role="group" aria-label="${esc(g.label)}"><div class="pills">${g.vals.map(v => {
       const n = brands.filter(b => has(b, g.key, v)).length;
-      return `<button class="pill" aria-pressed="false" data-g="${esc(g.key)}" data-v="${esc(v)}" ${n ? '' : 'disabled'}><span class="ic">${plus}${check}</span>${esc(v)}<span class="n">${n}</span></button>`;
-    }).join('')}</div></div>`).join('');
+      return `<button class="pill" type="button" aria-pressed="false" data-g="${esc(g.key)}" data-v="${esc(v)}" ${n ? '' : 'disabled'}><span class="ic">${plus}${check}</span>${esc(v)}<span class="n">${n}</span></button>`;
+    }).join('')}</div><div class="foot2"><span class="mono">${esc(g.label)}</span><button class="textbtn" type="button" data-reset="${esc(g.key)}">Reset</button></div></div></div>`).join('');
+    const closeAll = except => facets.querySelectorAll('.dd').forEach(d => { if (d === except) return; d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); d.querySelector('.dd-menu').classList.remove('open'); });
+    const syncCounts = () => facets.querySelectorAll('.dd').forEach(d => { const k = d.querySelector('.dd-btn').dataset.dd, n = sel[k].size; d.querySelector('.dd-btn').classList.toggle('on', n > 0); d.querySelector('[data-cnt]').textContent = n || ''; });
+    facets.addEventListener('click', e => {
+      const t = e.target.closest('.dd-btn'); if (!t) return;
+      const d = t.closest('.dd'), open = t.getAttribute('aria-expanded') !== 'true';
+      closeAll(d); t.setAttribute('aria-expanded', open); d.querySelector('.dd-menu').classList.toggle('open', open);
+    });
+    facets.addEventListener('click', e => { const r = e.target.closest('[data-reset]'); if (!r) return; sel[r.dataset.reset].clear(); r.closest('.dd-menu').querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', 'false')); syncCounts(); draw(); });
+    document.addEventListener('click', e => { if (!e.target.closest('.dd')) closeAll(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+    const ft = $('[data-filter-toggle]');
+    if (ft) ft.addEventListener('click', () => { const on = ft.getAttribute('aria-expanded') !== 'true'; ft.setAttribute('aria-expanded', on); facets.hidden = !on; });
     const draw = () => {
       const list = results();
       const chosen = groups.flatMap(g => [...sel[g.key]]);
@@ -190,12 +204,12 @@
       s.has(v) ? s.delete(v) : s.add(v);
       p.setAttribute('aria-pressed', s.has(v));
       p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop');
-      draw();
+      syncCounts(); draw();
     });
     document.addEventListener('click', e => {
       if (!e.target.closest('[data-clear]')) return;
       Object.values(sel).forEach(s => s.clear());
-      facets.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', 'false'));
+      facets.querySelectorAll('.pill').forEach(p => p.setAttribute('aria-pressed', 'false')); syncCounts();
       if (q) { history.replaceState(null, '', 'explore.html'); location.reload(); } else draw();
     });
     draw();
@@ -303,10 +317,30 @@
     draw();
   }
 
+  async function portfolio() {
+    const raw = await loadJSON('data/works.json', []);
+    const works = (Array.isArray(raw) ? raw : []).map((w, i) => {
+      w = (w && typeof w === 'object') ? w : {};
+      const pal = arr(w.palette).map(normHex).filter(Boolean);
+      return { title: (typeof w.title === 'string' && w.title.trim()) || 'Untitled work', subtitle: typeof w.subtitle === 'string' ? w.subtitle : '',
+        year: Number.isFinite(+w.year) && +w.year > 0 ? String(w.year) : '', role: typeof w.role === 'string' ? w.role : '',
+        summary: typeof w.summary === 'string' ? w.summary : '', tags: arr(w.tags), url: safeUrl(w.url), palette: pal.length ? pal : ['#EDEBE6', '#022016'] };
+    });
+    const stat = $('[data-stat]'); if (stat) stat.textContent = `${works.length} work${works.length === 1 ? '' : 's'}`;
+    const cover = p => { const bg = p[0], ink = p.slice(1).reduce((b, c) => contrast(c, bg) > contrast(b, bg) ? c : b, p[1] || '#022016'), acc = p[2] || ink, acc2 = p[3] || acc;
+      return `<div class="cover" style="background:${bg}"><i style="left:8%;top:14%;width:40%;height:9%;background:${ink}"></i><i style="left:8%;top:28%;width:26%;height:5%;background:${ink};opacity:.45"></i>
+        <i style="left:8%;top:44%;width:52%;height:42%;background:${acc}"></i><i style="right:8%;top:20%;width:24%;height:66%;background:${acc2};border-radius:12px"></i></div>`; };
+    $('[data-works]').innerHTML = works.length ? works.map(w => `<article class="work">${cover(w.palette)}<div>
+      <h2>${esc(w.title)}</h2><span class="mono">${esc([w.subtitle, w.year, w.role].filter(Boolean).join(' / '))}</span>
+      <p>${esc(w.summary || 'Description coming soon.')}</p><span class="mono">${esc(w.tags.join(', '))}</span>
+      <div class="btns">${w.url ? `<a class="btn dark" href="${esc(w.url)}" target="_blank" rel="noopener">Visit project ↗</a>` : ''}</div></div></article>`).join('')
+      : `<div class="empty">${SPROUT_SMALL}<div><h2>Nothing here yet.</h2><p>Add a project to data/works.json.</p></div></div>`;
+  }
+
   // ---------- boot ----------
   navCount();
   searchForm();
-  const pages = { home, explore, brand, colors, assets, basket };
+  const pages = { home, explore, brand, colors, assets, basket, portfolio };
   const run = pages[document.body.dataset.page];
   if (run) run().catch(e => console.error('[ReWeb]', e));
 })();
