@@ -249,20 +249,35 @@
     draw();
   }
 
+  function normPoster(p, i) {
+    p = (p && typeof p === 'object') ? p : {};
+    const title = (typeof p.title === 'string' && p.title.trim()) || 'Untitled poster';
+    const img = typeof p.image === 'string' && /^assets\/[\w\-\/.]+\.(jpe?g|png|webp)$/i.test(p.image) ? p.image : '';
+    return { id: (typeof p.id === 'string' && p.id) || slug(title) || 'poster-' + (i + 1), title, image: img,
+      palette: arr(p.palette).map(normHex).filter(Boolean), styles: arr(p.styles), theme: (typeof p.theme === 'string' && p.theme) || '' };
+  }
+
   async function assets() {
-    const [raw, tax] = await Promise.all([loadJSON('data/assets.json', []), loadJSON('data/taxonomy.json', {})]);
+    const [raw, tax, rawP] = await Promise.all([loadJSON('data/assets.json', []), loadJSON('data/taxonomy.json', {}), loadJSON('data/posters.json', [])]);
     const items = (Array.isArray(raw) ? raw : []).map(normAsset);
+    const posters = (Array.isArray(rawP) ? rawP : []).map(normPoster);
     const types = [...new Set([...arr(tax.assetTypes), ...items.map(a => a.type)])];
-    const stat = $('[data-stat]'); if (stat) stat.textContent = `${items.length} sources`;
+    const stat = $('[data-stat]'); if (stat) stat.textContent = `${items.length} sources, ${posters.length} posters`;
     let active = 'All';
-    const tabs = $('[data-tabs]'), body = $('[data-rows]');
+    const tabs = $('[data-tabs]'), body = $('[data-rows]'), table = $('[data-table]'), gal = $('[data-posters]');
     const draw = () => {
-      tabs.innerHTML = [['All', items.length], ...types.map(t => [t, items.filter(a => a.type === t).length])].map(([k, n]) =>
+      tabs.innerHTML = [['All', items.length + posters.length], ...types.map(t => [t, items.filter(a => a.type === t).length]), ['Posters', posters.length]].map(([k, n]) =>
         `<button class="tab" role="tab" aria-selected="${k === active}" data-k="${esc(k)}">${esc(k)}<sup>${n}</sup></button>`).join('');
+      const showTable = active !== 'Posters', showPosters = active === 'All' || active === 'Posters';
+      table.hidden = !showTable;
       const list = active === 'All' ? items : items.filter(a => a.type === active);
       body.innerHTML = list.length ? list.map(a => `<tr><td>${esc(a.name)}</td><td class="mono">${esc(a.type)}</td><td class="mono">${esc(a.license)}</td>
         <td>${esc(a.goodFor.join('、') || '—')}</td><td>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">Open ↗</a>` : ''}</td></tr>`).join('')
         : '<tr><td colspan="5" class="mono">Nothing in this group yet.</td></tr>';
+      gal.innerHTML = !showPosters ? '' : (posters.length ? `<div class="posters">${posters.map(p => `<figure class="poster" style="margin:0">
+        <a href="${esc(p.image || '#')}" target="_blank" rel="noopener"><div class="img">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">` : ''}</div>
+        <h3>${esc(p.title)}</h3></a><span class="mono">${esc([p.theme, ...p.styles].filter(Boolean).join(' / '))}</span>
+        <div class="dots">${p.palette.map(c => `<span style="background:${c}" title="${c}"></span>`).join('')}</div></figure>`).join('')}</div>` : '<p class="mono">No posters yet.</p>');
     };
     tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) { active = t.dataset.k; draw(); } });
     draw();

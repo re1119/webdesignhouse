@@ -13,7 +13,7 @@
 <header class="nav"><div class="wrap"><a class="logo" href="./">ReWeb</a><nav aria-label="Main"><ul><li><a class="link" href="explore.html">Explore</a></li><li><a class="link" href="colors.html">Colors</a></li><li><a class="link" href="assets.html">Assets</a></li><li><a class="link" href="basket.html">Prompt bag (<span data-bag-count>0</span>)</a></li></ul></nav></div></header>
 <main>
 <section class="hero"><div class="wrap">
-  <div>
+  <div class="hero-text">
     <h1>Find your next palette.</h1>
     <p class="lede">Brand sites worth borrowing from, each filed with its colors, type, audience and style.</p>
     <form class="search" data-search role="search">
@@ -23,32 +23,50 @@
   <button class="go" type="submit" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7.5" stroke="#022016" stroke-width="2.2"/><path d="M20.5 20.5l-4-4" stroke="#022016" stroke-width="2.2" stroke-linecap="round"/></svg></button>
 </form>
     <p class="mono stat" data-stat></p>
-  </div>
-  <div class="stage"><svg viewBox="0 0 560 480" role="img" aria-label="A clay sprout character with a leaf on its head, using a pipette to drop yellow paint onto a patch of clay grass, beside a palette card and a type specimen">
+  </div></div>
+  <div class="meadow"><svg viewBox="0 0 1440 460" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A clay sprout character with a pipette stands in a soft meadow scattered with palette cards, type specimens and color chips">
 <defs>
   <radialGradient id="clay" cx="35%" cy="28%" r="78%"><stop offset="0" stop-color="#FCF8F2"/><stop offset=".55" stop-color="#E9DFD3"/><stop offset="1" stop-color="#C9B6A0"/></radialGradient>
   <radialGradient id="leaf" cx="30%" cy="30%" r="85%"><stop offset="0" stop-color="#C6CFA8"/><stop offset="1" stop-color="#7E9472"/></radialGradient>
   <radialGradient id="yel" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF7B0"/><stop offset=".6" stop-color="#F6E016"/><stop offset="1" stop-color="#CDB800"/></radialGradient>
   <filter id="grain" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 .32  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .14 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
   <filter id="soft" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
-</defs>
-<ellipse cx="275" cy="442" rx="230" ry="16" fill="#022016" opacity=".07" filter="url(#soft)"/>
-<!-- type specimen, leaning at the back -->
-<ellipse cx="112" cy="372" rx="52" ry="6" fill="#022016" opacity=".08" filter="url(#soft)"/>
-<g transform="translate(56 282) rotate(-9)"><rect width="108" height="80" rx="4" fill="#FFFFFF" stroke="#E5E5E0"/><text x="16" y="52" font-family="Instrument Serif, Georgia, serif" font-size="46" fill="#022016">Aa</text><text x="16" y="69" font-family="JetBrains Mono, monospace" font-size="8" fill="#022016" opacity=".5">Serif 400</text></g>
-<!-- palette card -->
-<ellipse cx="462" cy="394" rx="58" ry="6" fill="#022016" opacity=".08" filter="url(#soft)"/>
-<g transform="translate(404 214) rotate(7)"><rect width="112" height="172" rx="4" fill="#FFFFFF" stroke="#E5E5E0"/>
-  <rect x="10" y="10" width="92" height="30" rx="2" fill="#F6E016"/><rect x="10" y="44" width="92" height="30" rx="2" fill="#EED6C8"/><rect x="10" y="78" width="92" height="30" rx="2" fill="#083D2A"/><rect x="10" y="112" width="92" height="30" rx="2" fill="#022016"/>
-  <text x="10" y="160" font-family="JetBrains Mono, monospace" font-size="8" fill="#022016" opacity=".5">Palette 04</text></g>
-<!-- scattered clay swatches -->
-<circle cx="124" cy="226" r="14" fill="#EED6C8"/><circle cx="119" cy="221" r="4" fill="#FFFFFF" opacity=".55"/>
-<circle cx="182" cy="150" r="8" fill="url(#yel)"/>
-<circle cx="498" cy="128" r="10" fill="#083D2A"/><circle cx="495" cy="125" r="3" fill="#FFFFFF" opacity=".35"/>
-<!-- clay grass patch -->
-<ellipse cx="252" cy="420" rx="172" ry="30" fill="url(#clay)" filter="url(#grain)"/>
-<path d="M106 414q3-24 12-34q-1 18-3 34z M122 410q4-16 14-22q-4 12-6 22z M392 410q2-22 10-30q0 16-2 30z M408 414q4-14 13-19q-4 10-6 19z M150 418q1-14 7-20q0 10-1 20z" fill="url(#leaf)"/>
-<!-- drop target -->
+<linearGradient id="meadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4E8D3"/><stop offset="1" stop-color="#CAD2B0"/></linearGradient><linearGradient id="meadow2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF0E3"/><stop offset="1" stop-color="#E1E6CF"/></linearGradient></defs>
+<path d="M0 238C260 196 520 214 760 204C1000 194 1220 214 1440 196V300H0Z" fill="url(#meadow2)"/>
+<path d="M0 262C220 228 430 246 650 236C880 226 1110 250 1440 226V460H0Z" fill="url(#meadow)"/>
+<ellipse cx="205" cy="352" rx="82" ry="10" fill="#022016" opacity="0.08" filter="url(#soft)"/>
+<g transform="translate(130 300) rotate(-11)"><rect width="150" height="64" rx="4" fill="#FFFFFF" stroke="#E5E5E0"/><rect x="8" y="8" width="31" height="48" rx="2" fill="#F6E016"/><rect x="43" y="8" width="31" height="48" rx="2" fill="#EED6C8"/><rect x="78" y="8" width="31" height="48" rx="2" fill="#083D2A"/><rect x="113" y="8" width="29" height="48" rx="2" fill="#022016"/></g>
+<ellipse cx="640" cy="404" rx="60" ry="8" fill="#022016" opacity="0.08" filter="url(#soft)"/>
+<g transform="translate(588 344) rotate(7)"><rect width="112" height="70" rx="4" fill="#FFFFFF" stroke="#E5E5E0"/><text x="14" y="46" font-family="Instrument Serif, Georgia, serif" font-size="40" fill="#022016">Aa</text><text x="14" y="62" font-family="JetBrains Mono, monospace" font-size="8" fill="#022016" opacity=".5">Serif 400</text></g>
+<ellipse cx="905" cy="430" rx="96" ry="6" fill="#022016" opacity="0.08" filter="url(#soft)"/>
+<g transform="translate(812 404) rotate(-4)"><rect width="190" height="30" rx="3" fill="#FFFFFF" stroke="#E5E5E0"/><text x="12" y="20" font-family="JetBrains Mono, monospace" font-size="11" fill="#022016" opacity=".7">#F6E016  #EED6C8</text></g>
+<ellipse cx="400" cy="268" rx="40" ry="5" fill="#022016" opacity="0.07" filter="url(#soft)"/>
+<g transform="translate(366 248) rotate(-6)"><rect width="74" height="22" rx="3" fill="#F6E016"/><text x="9" y="15" font-family="JetBrains Mono, monospace" font-size="10" fill="#022016">F6E016</text></g>
+<ellipse cx="470" cy="325.2" rx="17.6" ry="5.6" fill="#022016" opacity="0.1" filter="url(#soft)"/><ellipse cx="470" cy="318" rx="16" ry="9.92" fill="#F6E016"/><ellipse cx="464.4" cy="314.48" rx="4.8" ry="2.56" fill="#FFFFFF" opacity=".45"/>
+<ellipse cx="520" cy="361.4" rx="13.200000000000001" ry="4.199999999999999" fill="#022016" opacity="0.1" filter="url(#soft)"/><ellipse cx="520" cy="356" rx="12" ry="7.4399999999999995" fill="#EED6C8"/><ellipse cx="515.8" cy="353.36" rx="3.5999999999999996" ry="1.92" fill="#FFFFFF" opacity=".45"/>
+<ellipse cx="372" cy="398.3" rx="15.400000000000002" ry="4.8999999999999995" fill="#022016" opacity="0.1" filter="url(#soft)"/><ellipse cx="372" cy="392" rx="14" ry="8.68" fill="#083D2A"/><ellipse cx="367.1" cy="388.92" rx="4.2" ry="2.24" fill="#FFFFFF" opacity=".45"/>
+<ellipse cx="760" cy="334.95" rx="12.100000000000001" ry="3.8499999999999996" fill="#022016" opacity="0.1" filter="url(#soft)"/><ellipse cx="760" cy="330" rx="11" ry="6.82" fill="#EED6C8"/><ellipse cx="756.15" cy="327.58" rx="3.3" ry="1.76" fill="#FFFFFF" opacity=".45"/>
+<ellipse cx="300" cy="434.5" rx="11.0" ry="3.5" fill="#022016" opacity="0.1" filter="url(#soft)"/><ellipse cx="300" cy="430" rx="10" ry="6.2" fill="#F6E016"/><ellipse cx="296.5" cy="427.8" rx="3.0" ry="1.6" fill="#FFFFFF" opacity=".45"/>
+<ellipse cx="1330" cy="335.85" rx="14.3" ry="4.55" fill="#022016" opacity="0.1" filter="url(#soft)"/><ellipse cx="1330" cy="330" rx="13" ry="8.06" fill="#083D2A"/><ellipse cx="1325.45" cy="327.14" rx="3.9" ry="2.08" fill="#FFFFFF" opacity=".45"/>
+<ellipse cx="1390" cy="394.5" rx="11.0" ry="3.5" fill="#022016" opacity="0.1" filter="url(#soft)"/><ellipse cx="1390" cy="390" rx="10" ry="6.2" fill="#F6E016"/><ellipse cx="1386.5" cy="387.8" rx="3.0" ry="1.6" fill="#FFFFFF" opacity=".45"/>
+<ellipse cx="70" cy="417.4" rx="13.200000000000001" ry="4.199999999999999" fill="#022016" opacity="0.1" filter="url(#soft)"/><ellipse cx="70" cy="412" rx="12" ry="7.4399999999999995" fill="#EED6C8"/><ellipse cx="65.8" cy="409.36" rx="3.5999999999999996" ry="1.92" fill="#FFFFFF" opacity=".45"/>
+<ellipse cx="560" cy="300" rx="5" ry="3" fill="#E9DFD3"/>
+<ellipse cx="700" cy="290" rx="5" ry="3" fill="#E9DFD3"/>
+<ellipse cx="940" cy="360" rx="5" ry="3" fill="#E9DFD3"/>
+<ellipse cx="1290" cy="420" rx="5" ry="3" fill="#E9DFD3"/>
+<ellipse cx="120" cy="350" rx="5" ry="3" fill="#E9DFD3"/>
+<ellipse cx="690" cy="440" rx="5" ry="3" fill="#E9DFD3"/>
+<path d="M60 300q2 -16 7 -22q-1 12 -2 22z M66 300q3 -11 10 -15q-3 8 -5 15z M55 300q-1 -10 -6 -14q3 6 3 14z" fill="url(#leaf)"/>
+<path d="M250 270q1.6 -12.8 5.6000000000000005 -17.6q-0.8 9.600000000000001 -1.6 17.6z M254.8 270q2.4000000000000004 -8.8 8.0 -12.0q-2.4000000000000004 6.4 -4.0 12.0z M246.0 270q-0.8 -8.0 -4.800000000000001 -11.200000000000001q2.4000000000000004 4.800000000000001 2.4000000000000004 11.200000000000001z" fill="url(#leaf)"/>
+<path d="M440 440q2.2 -17.6 7.700000000000001 -24.200000000000003q-1.1 13.200000000000001 -2.2 24.200000000000003z M446.6 440q3.3000000000000003 -12.100000000000001 11.0 -16.5q-3.3000000000000003 8.8 -5.5 16.5z M434.5 440q-1.1 -11.0 -6.6000000000000005 -15.400000000000002q3.3000000000000003 6.6000000000000005 3.3000000000000003 15.400000000000002z" fill="url(#leaf)"/>
+<path d="M700 250q1.6 -12.8 5.6000000000000005 -17.6q-0.8 9.600000000000001 -1.6 17.6z M704.8 250q2.4000000000000004 -8.8 8.0 -12.0q-2.4000000000000004 6.4 -4.0 12.0z M696.0 250q-0.8 -8.0 -4.800000000000001 -11.200000000000001q2.4000000000000004 4.800000000000001 2.4000000000000004 11.200000000000001z" fill="url(#leaf)"/>
+<path d="M1000 300q2 -16 7 -22q-1 12 -2 22z M1006 300q3 -11 10 -15q-3 8 -5 15z M995 300q-1 -10 -6 -14q3 6 3 14z" fill="url(#leaf)"/>
+<path d="M1180 410q2.4 -19.2 8.4 -26.4q-1.2 14.399999999999999 -2.4 26.4z M1187.2 410q3.5999999999999996 -13.2 12.0 -18.0q-3.5999999999999996 9.6 -6.0 18.0z M1174.0 410q-1.2 -12.0 -7.199999999999999 -16.8q3.5999999999999996 7.199999999999999 3.5999999999999996 16.8z" fill="url(#leaf)"/>
+<path d="M1410 262q1.6 -12.8 5.6000000000000005 -17.6q-0.8 9.600000000000001 -1.6 17.6z M1414.8 262q2.4000000000000004 -8.8 8.0 -12.0q-2.4000000000000004 6.4 -4.0 12.0z M1406.0 262q-0.8 -8.0 -4.800000000000001 -11.200000000000001q2.4000000000000004 4.800000000000001 2.4000000000000004 11.200000000000001z" fill="url(#leaf)"/>
+<path d="M860 250q1.4 -11.2 4.8999999999999995 -15.399999999999999q-0.7 8.399999999999999 -1.4 15.399999999999999z M864.2 250q2.0999999999999996 -7.699999999999999 7.0 -10.5q-2.0999999999999996 5.6 -3.5 10.5z M856.5 250q-0.7 -7.0 -4.199999999999999 -9.799999999999999q2.0999999999999996 4.199999999999999 2.0999999999999996 9.799999999999999z" fill="url(#leaf)"/>
+<path d="M560 410q1.8 -14.4 6.3 -19.8q-0.9 10.8 -1.8 19.8z M565.4 410q2.7 -9.9 9.0 -13.5q-2.7 7.2 -4.5 13.5z M555.5 410q-0.9 -9.0 -5.4 -12.6q2.7 5.4 2.7 12.6z" fill="url(#leaf)"/>
+<path d="M1260 280q1.8 -14.4 6.3 -19.8q-0.9 10.8 -1.8 19.8z M1265.4 280q2.7 -9.9 9.0 -13.5q-2.7 7.2 -4.5 13.5z M1255.5 280q-0.9 -9.0 -5.4 -12.6q2.7 5.4 2.7 12.6z" fill="url(#leaf)"/>
+<g transform="translate(840 -82)"><!-- drop target -->
 <g id="target"><ellipse cx="376" cy="402" rx="18" ry="8" fill="url(#yel)"/></g>
 <!-- character -->
 <ellipse cx="252" cy="410" rx="78" ry="9" fill="#022016" opacity=".12" filter="url(#soft)"/>
@@ -73,9 +91,10 @@
 </g>
 <ellipse cx="320" cy="282" rx="15" ry="24" transform="rotate(-42 320 282)" fill="url(#clay)"/>
 <path id="drop" d="M375 328q6 9 0 14q-6-5 0-14z" fill="#F6E016"/>
+</g>
 </svg>
 </div>
-</div></section>
+</section>
 <section class="section" aria-labelledby="na"><div class="wrap">
   <div class="head"><h2 id="na">New arrivals</h2><span class="mono" data-stat></span></div>
   <div class="tabs" role="tablist" data-tabs></div>
