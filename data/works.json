@@ -1,0 +1,216 @@
+[
+  {
+    "id": "ntulissa",
+    "title": "臺大圖資系學會官網",
+    "subtitle": "NTU LIS Student Association",
+    "type": "Website",
+    "status": "Live",
+    "year": 2026,
+    "role": "Design and build",
+    "summary": "The student association's official site: announcements, event calendar, learning resources, membership and how to join.",
+    "tags": [
+      "Website",
+      "Student association"
+    ],
+    "links": [
+      {
+        "label": "Visit site",
+        "url": "https://ntulissa.com/"
+      }
+    ],
+    "image": "assets/works/ntulissa.jpg",
+    "fit": "cover",
+    "bg": "#000000",
+    "palette": [
+      "#000000",
+      "#FFFFFF"
+    ]
+  },
+  {
+    "id": "noicenocow",
+    "title": "冰上沒有牛",
+    "subtitle": "Nordic book fair quest",
+    "type": "Mobile web game",
+    "status": "Live",
+    "year": 2026,
+    "role": "Design and build",
+    "summary": "A mobile web game for a Nordic picture-book fair: visitors find elf bookmarks in the exhibition, read a page, and answer to unlock each elf.",
+    "tags": [
+      "Mobile web",
+      "Game",
+      "Book fair"
+    ],
+    "links": [
+      {
+        "label": "Play it",
+        "url": "https://re1119.github.io/lis_noicenocow.2026/"
+      }
+    ],
+    "image": "assets/works/noicenocow.jpg",
+    "fit": "contain",
+    "bg": "#1F2533",
+    "palette": [
+      "#1F2533",
+      "#F9F6F0"
+    ]
+  },
+  {
+    "id": "yiyi",
+    "title": "衣衣不捨",
+    "subtitle": "輕鬆買: a second-hand clothing app",
+    "type": "App prototype",
+    "status": "Live",
+    "year": 2026,
+    "role": "UI design and prototype",
+    "summary": "A mobile shopping prototype for second-hand clothes: browse by category, see what's newly in, follow nearby stores.",
+    "tags": [
+      "App prototype",
+      "Figma"
+    ],
+    "links": [
+      {
+        "label": "Open prototype",
+        "url": "https://yiyi-iyhspakp.pages.dev/"
+      }
+    ],
+    "image": "assets/works/yiyi.jpg",
+    "fit": "contain",
+    "bg": "#E8EBF3",
+    "palette": [
+      "#E8EBF3",
+      "#1E3A8A"
+    ]
+  },
+  {
+    "id": "reweb",
+    "title": "ReWeb",
+    "subtitle": "This catalog",
+    "type": "Website",
+    "status": "Live",
+    "year": 2026,
+    "role": "Design and build",
+    "summary": "A personal catalog of well-designed brand sites, posters and assets, filed like library records: palette, type, audience and style.",
+    "tags": [
+      "Website",
+      "Figma",
+      "Design system"
+    ],
+    "links": [
+      {
+        "label": "Visit site",
+        "url": "https://re1119.github.io/webdesignhouse/"
+      },
+      {
+        "label": "Figma file",
+        "url": "https://www.figma.com/design/lZU3zVPO8tDQ6ZrIU8H6Mc/ReWeb"
+      }
+    ],
+    "image": "assets/works/reweb.jpg",
+    "fit": "cover",
+    "bg": "#F7F7F7",
+    "palette": [
+      "#F7F7F7",
+      "#022016"
+    ]
+  },
+  {
+    "id": "indocomm",
+    "title": "為什麼用 Claude 的人一定會讓你知道？",
+    "subtitle": "Marketing communication talk",
+    "type": "Slides",
+    "status": "Live",
+    "year": 2026,
+    "role": "Research, writing and slides",
+    "summary": "A web slide deck on Claude's brand marketing and how using it became a kind of identity label on social media.",
+    "tags": [
+      "Slides",
+      "Marketing"
+    ],
+    "links": [
+      {
+        "label": "View slides",
+        "url": "https://re1119.github.io/indocomm-B13106052/"
+      }
+    ],
+    "image": "assets/works/indocomm.jpg",
+    "fit": "cover",
+    "bg": "#151515",
+    "palette": [
+      "#151515",
+      "#C77B5A"
+    ]
+  },
+  {
+    "id": "lissa-dec-meeting",
+    "title": "十二月例會",
+    "subtitle": "Student association December meeting",
+    "type": "Slides",
+    "status": "Live",
+    "year": 2026,
+    "role": "Slides",
+    "summary": "Web slides for the association's December meeting: attendance, progress reports and next steps.",
+    "tags": [
+      "Slides",
+      "Student association"
+    ],
+    "links": [
+      {
+        "label": "View slides",
+        "url": "https://re1119.github.io/lissa-dec-meeting/"
+      }
+    ],
+    "image": "assets/works/lissa-dec-meeting.jpg",
+    "fit": "cover",
+    "bg": "#B9C1CD",
+    "palette": [
+      "#B9C1CD",
+      "#2F3A55"
+    ]
+  },
+  {
+    "id": "sendai",
+    "title": "仙台旅遊網站",
+    "subtitle": "sandai-tellus-2027",
+    "type": "Website",
+    "status": "In progress",
+    "year": 2027,
+    "role": "Design and build",
+    "summary": "",
+    "tags": [
+      "Travel"
+    ],
+    "links": [],
+    "image": "",
+    "fit": "cover",
+    "bg": "#6F9FC8",
+    "palette": [
+      "#F4EFE8",
+      "#2E2A27",
+      "#6F9FC8",
+      "#EAE3D9"
+    ]
+  },
+  {
+    "id": "reyourpaypay",
+    "title": "記帳 App",
+    "subtitle": "reyourpaypay",
+    "type": "Web app",
+    "status": "In progress",
+    "year": 2027,
+    "role": "Design and build",
+    "summary": "",
+    "tags": [
+      "Bookkeeping"
+    ],
+    "links": [],
+    "image": "",
+    "fit": "cover",
+    "bg": "#7FA57A",
+    "palette": [
+      "#F4EFE8",
+      "#2E2A27",
+      "#7FA57A",
+      "#EAE3D9"
+    ]
+  }
+]

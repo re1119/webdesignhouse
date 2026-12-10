@@ -1,0 +1,821 @@
+[
+  {
+    "id": "leo-parpeix",
+    "name": "Léo Parpeix",
+    "url": "https://www.leoparpeix.com/",
+    "industry": "Portfolio",
+    "year": 2026,
+    "addedAt": "2026-12-10",
+    "audience": "Brands hiring interactive designers",
+    "palette": [
+      "#F7F7F7",
+      "#022016",
+      "#083D2A",
+      "#EED6C8",
+      "#F6E016"
+    ],
+    "fonts": [
+      "Monument Grotesk",
+      "Avant"
+    ],
+    "styles": [
+      "3D clay",
+      "Whitespace"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [
+      "3D scene",
+      "Sound toggle",
+      "Scroll motion"
+    ],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-10."
+  },
+  {
+    "id": "things",
+    "name": "Things",
+    "url": "https://culturedcode.com/things/",
+    "industry": "Productivity",
+    "year": 2026,
+    "addedAt": "2026-12-10",
+    "audience": "Mac and iPhone to-do users",
+    "palette": [
+      "#F2F5F7",
+      "#FFFFFF",
+      "#303336",
+      "#55606E",
+      "#2B323B"
+    ],
+    "fonts": [
+      "SF Pro (system)"
+    ],
+    "styles": [
+      "Minimal",
+      "Product shots"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors read from the site's CSS on 2026-12-10. The font is the system UI font, SF Pro on Apple devices."
+  },
+  {
+    "id": "cosmos",
+    "name": "Cosmos",
+    "url": "https://www.cosmos.so/",
+    "industry": "Inspiration",
+    "year": 2026,
+    "addedAt": "2026-12-10",
+    "audience": "Designers collecting inspiration",
+    "palette": [
+      "#F2F1EF",
+      "#FFFFFF",
+      "#0D0D0D",
+      "#989695",
+      "#6B6968"
+    ],
+    "fonts": [
+      "Oracle (custom)"
+    ],
+    "styles": [
+      "Monochrome",
+      "Big search"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "The site's CSS uses lab() colors; these hex values are close conversions."
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "url": "https://linear.app/",
+    "industry": "Software",
+    "year": 2026,
+    "addedAt": "2026-12-10",
+    "audience": "Product and engineering teams",
+    "palette": [
+      "#08090A",
+      "#0F1011",
+      "#F7F8F8",
+      "#8A8F98",
+      "#D0D6E0"
+    ],
+    "fonts": [
+      "Inter",
+      "Berkeley Mono"
+    ],
+    "styles": [
+      "Dark",
+      "Product shots"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-10."
+  },
+  {
+    "id": "rauno",
+    "name": "Rauno Freiberg",
+    "url": "https://rauno.me/",
+    "industry": "Portfolio",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "People hiring a design engineer",
+    "palette": [
+      "#EDEDED",
+      "#FFFFFF",
+      "#171717",
+      "#6F6F6F",
+      "#FF5800"
+    ],
+    "fonts": [
+      "Custom sans"
+    ],
+    "styles": [
+      "Minimal",
+      "Whitespace"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "bruno-simon",
+    "name": "Bruno Simon",
+    "url": "https://bruno-simon.com/",
+    "industry": "Portfolio",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Studios looking for creative developers",
+    "palette": [
+      "#FFFFFF",
+      "#FFCECA",
+      "#FF87A2",
+      "#D5FF95",
+      "#555555"
+    ],
+    "fonts": [
+      "Nunito",
+      "Amatic SC"
+    ],
+    "styles": [
+      "Playful 3D",
+      "Bold color"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [
+      "3D scene",
+      "Drive-around world"
+    ],
+    "liked": "",
+    "note": "The site is a WebGL world; these colors come from its text layer, read on 2026-12-11."
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "url": "https://www.notion.com/",
+    "industry": "Productivity",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Teams that keep their docs and wikis together",
+    "palette": [
+      "#FFFFFF",
+      "#F6F5F4",
+      "#000000",
+      "#5F5E59",
+      "#A19E99"
+    ],
+    "fonts": [
+      "Die Grotesk",
+      "Notion Inter"
+    ],
+    "styles": [
+      "Warm neutral",
+      "Product shots"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "raycast",
+    "name": "Raycast",
+    "url": "https://www.raycast.com/",
+    "industry": "Productivity",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Mac users who live on the keyboard",
+    "palette": [
+      "#07080A",
+      "#111214",
+      "#FFFFFF",
+      "#9C9C9D",
+      "#434345"
+    ],
+    "fonts": [
+      "Inter"
+    ],
+    "styles": [
+      "Dark",
+      "Product shots"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "are-na",
+    "name": "Are.na",
+    "url": "https://www.are.na/",
+    "industry": "Inspiration",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Researchers and artists connecting ideas",
+    "palette": [
+      "#F7F7F7",
+      "#FFFFFF",
+      "#333333",
+      "#00075F",
+      "#999999"
+    ],
+    "fonts": [
+      "Areal (custom)",
+      "Times New Roman"
+    ],
+    "styles": [
+      "Minimal",
+      "Editorial"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "mobbin",
+    "name": "Mobbin",
+    "url": "https://mobbin.com/",
+    "industry": "Inspiration",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Designers researching real app screens",
+    "palette": [
+      "#FFFFFF",
+      "#F7F7F7",
+      "#141414",
+      "#707070",
+      "#ADADAD"
+    ],
+    "fonts": [
+      "Saans"
+    ],
+    "styles": [
+      "Monochrome",
+      "Product shots"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "url": "https://vercel.com/",
+    "industry": "Software",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Developers shipping web apps",
+    "palette": [
+      "#FAFAFA",
+      "#FFFFFF",
+      "#171717",
+      "#4D4D4D",
+      "#0072F5"
+    ],
+    "fonts": [
+      "Geist",
+      "Geist Mono"
+    ],
+    "styles": [
+      "Minimal",
+      "Product shots"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "framer",
+    "name": "Framer",
+    "url": "https://www.framer.com/",
+    "industry": "Software",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Designers building sites without code",
+    "palette": [
+      "#000000",
+      "#171717",
+      "#FFFFFF",
+      "#999999",
+      "#0099FF"
+    ],
+    "fonts": [
+      "Inter"
+    ],
+    "styles": [
+      "Dark",
+      "Product shots"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "starlux",
+    "name": "STARLUX Airlines",
+    "url": "https://www.starlux-airlines.com/en-TW",
+    "industry": "Airline",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Travelers flying across Asia",
+    "palette": [
+      "#0F2D3C",
+      "#08202D",
+      "#FFF8F2",
+      "#F9C78B",
+      "#794425"
+    ],
+    "fonts": [
+      "Montserrat"
+    ],
+    "styles": [
+      "Dark",
+      "Photo-led"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "finnair",
+    "name": "Finnair",
+    "url": "https://www.finnair.com/en",
+    "industry": "Airline",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Travelers between Europe and Asia",
+    "palette": [
+      "#FFFFFF",
+      "#EDEBE6",
+      "#0C0243",
+      "#AACCFF",
+      "#6B688C"
+    ],
+    "fonts": [
+      "Finnair Text",
+      "Finnair Headline"
+    ],
+    "styles": [
+      "Whitespace",
+      "Photo-led"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "air-new-zealand",
+    "name": "Air New Zealand",
+    "url": "https://www.airnewzealand.com/",
+    "industry": "Airline",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Travelers flying to and around New Zealand",
+    "palette": [
+      "#FFFFFF",
+      "#F8F7F8",
+      "#262429",
+      "#7901FF",
+      "#64616B"
+    ],
+    "fonts": [
+      "Air New Zealand Sans"
+    ],
+    "styles": [
+      "Photo-led",
+      "Bold color"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "airbnb",
+    "name": "Airbnb",
+    "url": "https://www.airbnb.com/",
+    "industry": "Travel",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Travelers booking homes and experiences",
+    "palette": [
+      "#FFFFFF",
+      "#F7F7F7",
+      "#222222",
+      "#6C6C6C",
+      "#DDDDDD"
+    ],
+    "fonts": [
+      "Airbnb Cereal"
+    ],
+    "styles": [
+      "Photo-led",
+      "Big search"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Read from the Taiwan site (airbnb.com.tw) on 2026-12-11; the brand pink lives in images and buttons, so it did not show up in the CSS sample."
+  },
+  {
+    "id": "hoshino",
+    "name": "Hoshino Resorts",
+    "url": "https://hoshinoresorts.com/en/",
+    "industry": "Travel",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Travelers looking for Japanese resorts and ryokan",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F5",
+      "#1E1F1E",
+      "#888888",
+      "#E9EAEC"
+    ],
+    "fonts": [
+      "Futura PT",
+      "Noto Serif"
+    ],
+    "styles": [
+      "Photo-led",
+      "Whitespace"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "japan-travel",
+    "name": "Japan National Tourism",
+    "url": "https://www.japan.travel/en/",
+    "industry": "Travel",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "First-time visitors planning Japan trips",
+    "palette": [
+      "#F6F6F6",
+      "#FFFFFF",
+      "#000000",
+      "#2B2B2B",
+      "#D9E6DC"
+    ],
+    "fonts": [
+      "Noto Sans TC",
+      "Proxima Nova"
+    ],
+    "styles": [
+      "Photo-led",
+      "Editorial"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "public-domain-review",
+    "name": "The Public Domain Review",
+    "url": "https://publicdomainreview.org/",
+    "industry": "Publishing & libraries",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Readers who love old art and books",
+    "palette": [
+      "#FFFFFF",
+      "#F7F5F4",
+      "#1D2731",
+      "#0B3C5D",
+      "#C3460E"
+    ],
+    "fonts": [
+      "Open Sans",
+      "Alegreya"
+    ],
+    "styles": [
+      "Editorial",
+      "Whitespace"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "penguin",
+    "name": "Penguin Books UK",
+    "url": "https://www.penguin.co.uk/",
+    "industry": "Publishing & libraries",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Readers choosing their next book",
+    "palette": [
+      "#FFFFFF",
+      "#F8F8F6",
+      "#0B0C0C",
+      "#FA6400",
+      "#3B3B3B"
+    ],
+    "fonts": [
+      "Penguin Inclusive Sans",
+      "Avant Garde Gothic"
+    ],
+    "styles": [
+      "Bold color",
+      "Editorial"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "nypl",
+    "name": "New York Public Library",
+    "url": "https://www.nypl.org/",
+    "industry": "Publishing & libraries",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "New Yorkers using library services",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F5",
+      "#1A202C",
+      "#E32B31",
+      "#0069BF"
+    ],
+    "fonts": [
+      "System UI"
+    ],
+    "styles": [
+      "Bold color",
+      "Big search"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "oura",
+    "name": "Oura",
+    "url": "https://ouraring.com/",
+    "industry": "Health startups",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "People tracking sleep and recovery",
+    "palette": [
+      "#F7F1E8",
+      "#EFE6DB",
+      "#1C1B1A",
+      "#4A4741",
+      "#2A72DE"
+    ],
+    "fonts": [
+      "Akkurat LL",
+      "Editorial New"
+    ],
+    "styles": [
+      "Warm neutral",
+      "Product shots"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "headspace",
+    "name": "Headspace",
+    "url": "https://www.headspace.com/",
+    "industry": "Health startups",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "People starting a meditation habit",
+    "palette": [
+      "#FFFFFF",
+      "#F9F4F2",
+      "#2D2C2B",
+      "#FFCE00",
+      "#0061EF"
+    ],
+    "fonts": [
+      "Apercu (custom)"
+    ],
+    "styles": [
+      "Bold color",
+      "Playful 3D"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "calm",
+    "name": "Calm",
+    "url": "https://www.calm.com/",
+    "industry": "Health startups",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "People who want better sleep",
+    "palette": [
+      "#F7F7F7",
+      "#FFFFFF",
+      "#1B2250",
+      "#1A3E6F",
+      "#555BE4"
+    ],
+    "fonts": [
+      "Figtree"
+    ],
+    "styles": [
+      "Photo-led",
+      "Minimal"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "config",
+    "name": "Figma Config",
+    "url": "https://config.figma.com/",
+    "industry": "Events",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Designers and developers attending Config",
+    "palette": [
+      "#131313",
+      "#000000",
+      "#FFFFFF",
+      "#697485",
+      "#A1A1A1"
+    ],
+    "fonts": [
+      "Figma Sans",
+      "Figma Mono"
+    ],
+    "styles": [
+      "Dark",
+      "Bold color"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "offf",
+    "name": "OFFF Barcelona",
+    "url": "https://www.offf.barcelona/",
+    "industry": "Events",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Creatives heading to a design festival",
+    "palette": [
+      "#FFFFFF",
+      "#000000",
+      "#D9D9D9",
+      "#22D1FF",
+      "#FF4032"
+    ],
+    "fonts": [
+      "Custom (Wix fonts)"
+    ],
+    "styles": [
+      "Bold color",
+      "Monochrome"
+    ],
+    "platforms": [
+      "Web"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  },
+  {
+    "id": "ted",
+    "name": "TED",
+    "url": "https://www.ted.com/",
+    "industry": "Events",
+    "year": 2026,
+    "addedAt": "2026-12-11",
+    "audience": "Curious people watching talks",
+    "palette": [
+      "#FFFFFF",
+      "#F6F6F6",
+      "#121212",
+      "#696969",
+      "#EB0028"
+    ],
+    "fonts": [
+      "Inter"
+    ],
+    "styles": [
+      "Minimal",
+      "Photo-led"
+    ],
+    "platforms": [
+      "Web",
+      "App"
+    ],
+    "effects": [],
+    "liked": "",
+    "note": "Colors and fonts read from the site's CSS on 2026-12-11."
+  }
+]

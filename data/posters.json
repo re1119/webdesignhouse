@@ -1,0 +1,169 @@
+[
+  {
+    "id": "visit-tokyo-skytree",
+    "title": "Visit Tokyo — Skytree",
+    "image": "assets/posters/visit-tokyo-skytree.jpg",
+    "palette": [
+      "#EEEEEE",
+      "#ACABAB",
+      "#7E4440"
+    ],
+    "styles": [
+      "Swiss grid",
+      "Monochrome"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": "tokyo-street",
+    "title": "Tokyo — street collage",
+    "image": "assets/posters/tokyo-street.jpg",
+    "palette": [
+      "#E7E3D8",
+      "#1A1B1C",
+      "#462D2A",
+      "#AE362C",
+      "#6D5753"
+    ],
+    "styles": [
+      "Collage",
+      "Bold type"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": "tokyo-tower-blue",
+    "title": "Tokyo Tower — 東京タワ",
+    "image": "assets/posters/tokyo-tower-blue.jpg",
+    "palette": [
+      "#A7BABA",
+      "#F1EFE1",
+      "#322D37",
+      "#58484B",
+      "#786F70"
+    ],
+    "styles": [
+      "Retro",
+      "Photo"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": "tokyo-pink",
+    "title": "Tokyo — pink and black",
+    "image": "assets/posters/tokyo-pink.jpg",
+    "palette": [
+      "#F2E7DA",
+      "#C87C87",
+      "#171D20",
+      "#504A49",
+      "#C9ADA6"
+    ],
+    "styles": [
+      "Collage",
+      "Bold type"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": "japan-sakura",
+    "title": "Japan — 桜花爛漫",
+    "image": "assets/posters/japan-sakura.jpg",
+    "palette": [
+      "#BE9C8D",
+      "#EBDFCD",
+      "#B65D4A",
+      "#903F2E",
+      "#DDBBAA"
+    ],
+    "styles": [
+      "Woodblock",
+      "Red and cream"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": "great-wave",
+    "title": "神奈川の大波",
+    "image": "assets/posters/great-wave.jpg",
+    "palette": [
+      "#54698F",
+      "#364B72",
+      "#FDFDFC",
+      "#CFD5D8",
+      "#1F2B4A"
+    ],
+    "styles": [
+      "Woodblock",
+      "Blue"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": "city-pop",
+    "title": "シティ・ポップ",
+    "image": "assets/posters/city-pop.jpg",
+    "palette": [
+      "#EDE2C5",
+      "#0E131C",
+      "#A33C31",
+      "#9C968B",
+      "#685555"
+    ],
+    "styles": [
+      "Retro",
+      "Collage"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": "japan-fuji-night",
+    "title": "Japan — 富士山 at dusk",
+    "image": "assets/posters/japan-fuji-night.jpg",
+    "palette": [
+      "#313536",
+      "#595250",
+      "#927565",
+      "#894E3C",
+      "#B99881"
+    ],
+    "styles": [
+      "Photo",
+      "Vertical type"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  },
+  {
+    "id": "japan-relief-map",
+    "title": "Japan — relief map",
+    "image": "assets/posters/japan-relief-map.jpg",
+    "palette": [
+      "#EEE1D8",
+      "#B8C6C9",
+      "#72746B"
+    ],
+    "styles": [
+      "Map",
+      "Minimal"
+    ],
+    "theme": "Japan travel",
+    "source": "Added by 子芸 in Figma (素材圖), 2026-12-11",
+    "addedAt": "2026-12-11"
+  }
+]
