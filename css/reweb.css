@@ -11,7 +11,7 @@
   --spring:cubic-bezier(.34,1.56,.64,1); --snap:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
+html{scroll-padding-top:80px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,svg{display:block;max-width:100%}
@@ -234,7 +234,8 @@ button,input{font:inherit;color:inherit}
 @media(min-width:900px){.work{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center}}
 .work .cover{aspect-ratio:16/10;border-radius:4px;position:relative;overflow:hidden}
 .work .cover i{position:absolute;display:block;border-radius:3px}
-.work h2{font:400 clamp(40px,4.5vw,56px)/1 var(--serif);margin:0 0 8px}
+.work h2{font:400 clamp(40px,4.5vw,56px)/1.08 var(--serif);margin:0 0 8px;text-wrap:balance;overflow-wrap:anywhere}
+.work h2.long{font-size:clamp(30px,3.2vw,40px);line-height:1.2}
 .work p{color:var(--ink-2);max-width:46ch}
 @media(max-width:600px){.nav{padding:8px 12px 0}.nav .bar{padding:0 6px 0 18px;height:56px}.nav ul{gap:0;width:auto}.ico{width:40px;height:40px}.logo{font-size:24px}}
 

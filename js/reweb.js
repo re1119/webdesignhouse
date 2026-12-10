@@ -342,7 +342,7 @@
         <i style="left:8%;top:44%;width:52%;height:42%;background:${acc}"></i><i style="right:8%;top:20%;width:24%;height:66%;background:${acc2};border-radius:12px"></i></div>`; })();
     const row = w => `<article class="work">${cover(w)}<div>
       <span class="mono">${esc([w.type, w.year].filter(Boolean).join(' / '))}</span>
-      <h2>${esc(w.title)}</h2><span class="mono">${esc([w.subtitle, w.role].filter(Boolean).join(' / '))}</span>
+      <h2${w.title.length > 10 ? ' class="long"' : ''}>${esc(w.title)}</h2><span class="mono">${esc([w.subtitle, w.role].filter(Boolean).join(' / '))}</span>
       ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}<span class="mono">${esc(w.tags.join(', '))}</span>
       <div class="btns">${w.links.map((l, i) => `<a class="btn${i === 0 ? ' dark' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div></div></article>`;
     const tile = w => `<figure class="wip">${cover(w)}<figcaption><h3>${esc(w.title)}</h3><span class="mono">${esc([w.type, 'In progress'].filter(Boolean).join(' / '))}</span></figcaption></figure>`;
