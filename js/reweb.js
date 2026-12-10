@@ -71,7 +71,10 @@
   function preview(b) {
     const p = b.palette, bg = p[0];
     const ink = p.slice(1).reduce((best, c) => contrast(c, bg) > contrast(best, bg) ? c : best, p[1] || '#022016');
-    const acc = p.find(c => c !== bg && c !== ink) || ink;
+    const sat = h => { const [r, g, b] = rgb(h).map(x => x / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b); return mx === 0 ? 0 : (mx - mn) / mx * (1 - Math.abs(mx + mn - 1) * .3); };
+    const rest = p.filter(c => c !== bg && c !== ink);
+    const vivid = rest.slice().sort((a, b) => sat(b) - sat(a))[0];
+    const acc = vivid && sat(vivid) > .25 ? vivid : (rest[0] || ink);
     return `<div class="shot" style="background:${bg}">
       <i style="left:0;top:0;width:100%;height:8%;background:${ink};opacity:.9"></i>
       <i style="left:8%;top:20%;width:48%;height:8%;background:${ink}"></i>
@@ -122,15 +125,15 @@
     const raw = await loadJSON('data/brands.json', []);
     const brands = (Array.isArray(raw) ? raw : []).map(normBrand);
     document.querySelectorAll('[data-stat]').forEach(s => s.textContent = `${brands.length} site${brands.length === 1 ? '' : 's'} collected`);
-    const newest = [...brands].sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || '')).slice(0, 8);
-    const counts = {}; newest.forEach(b => counts[b.industry] = (counts[b.industry] || 0) + 1);
+    const newest = [...brands].sort((a, b) => (b.addedAt || '').localeCompare(a.addedAt || ''));
+    const counts = {}; brands.forEach(b => counts[b.industry] = (counts[b.industry] || 0) + 1);
     const tabs = $('[data-tabs]'), grid = $('[data-grid]');
     let active = 'All';
     const draw = () => {
-      tabs.innerHTML = [['All', newest.length], ...Object.entries(counts)].map(([k, n]) =>
+      tabs.innerHTML = [['All', brands.length], ...Object.entries(counts)].map(([k, n]) =>
         `<button class="tab" role="tab" aria-selected="${k === active}" data-k="${esc(k)}">${esc(k)}<sup>${n}</sup></button>`).join('');
-      const list = active === 'All' ? newest : newest.filter(b => b.industry === active);
-      grid.innerHTML = list.length ? list.map(card).join('') : '<p class="mono">No sites yet. Add one to data/brands.json.</p>';
+      const list = (active === 'All' ? newest : newest.filter(b => b.industry === active)).slice(0, 12);
+      grid.innerHTML = list.length ? list.map(card).join('') + (active === 'All' && brands.length > 12 ? '' : '') : '<p class="mono">No sites yet. Add one to data/brands.json.</p>';
     };
     tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) { active = t.dataset.k; draw(); } });
     draw();
@@ -319,22 +322,33 @@
 
   async function portfolio() {
     const raw = await loadJSON('data/works.json', []);
-    const works = (Array.isArray(raw) ? raw : []).map((w, i) => {
+    const IMG = /^assets\/[\w\-\/.]+\.(jpe?g|png|webp)$/i;
+    const works = (Array.isArray(raw) ? raw : []).map(w => {
       w = (w && typeof w === 'object') ? w : {};
       const pal = arr(w.palette).map(normHex).filter(Boolean);
+      const links = (Array.isArray(w.links) ? w.links : []).map(l => ({ label: (l && typeof l.label === 'string' && l.label) || 'Open', url: safeUrl(l && l.url) })).filter(l => l.url);
       return { title: (typeof w.title === 'string' && w.title.trim()) || 'Untitled work', subtitle: typeof w.subtitle === 'string' ? w.subtitle : '',
+        type: typeof w.type === 'string' ? w.type : '', status: w.status === 'In progress' ? 'In progress' : 'Live',
         year: Number.isFinite(+w.year) && +w.year > 0 ? String(w.year) : '', role: typeof w.role === 'string' ? w.role : '',
-        summary: typeof w.summary === 'string' ? w.summary : '', tags: arr(w.tags), url: safeUrl(w.url), palette: pal.length ? pal : ['#EDEBE6', '#022016'] };
+        summary: typeof w.summary === 'string' ? w.summary : '', tags: arr(w.tags), links,
+        image: typeof w.image === 'string' && IMG.test(w.image) ? w.image : '', fit: w.fit === 'contain' ? 'contain' : 'cover',
+        bg: normHex(w.bg) || '#EDEBE6', palette: pal.length ? pal : ['#EDEBE6', '#022016'] };
     });
-    const stat = $('[data-stat]'); if (stat) stat.textContent = `${works.length} work${works.length === 1 ? '' : 's'}`;
-    const cover = p => { const bg = p[0], ink = p.slice(1).reduce((b, c) => contrast(c, bg) > contrast(b, bg) ? c : b, p[1] || '#022016'), acc = p[2] || ink, acc2 = p[3] || acc;
-      return `<div class="cover" style="background:${bg}"><i style="left:8%;top:14%;width:40%;height:9%;background:${ink}"></i><i style="left:8%;top:28%;width:26%;height:5%;background:${ink};opacity:.45"></i>
-        <i style="left:8%;top:44%;width:52%;height:42%;background:${acc}"></i><i style="right:8%;top:20%;width:24%;height:66%;background:${acc2};border-radius:12px"></i></div>`; };
-    $('[data-works]').innerHTML = works.length ? works.map(w => `<article class="work">${cover(w.palette)}<div>
-      <h2>${esc(w.title)}</h2><span class="mono">${esc([w.subtitle, w.year, w.role].filter(Boolean).join(' / '))}</span>
-      <p>${esc(w.summary || 'Description coming soon.')}</p><span class="mono">${esc(w.tags.join(', '))}</span>
-      <div class="btns">${w.url ? `<a class="btn dark" href="${esc(w.url)}" target="_blank" rel="noopener">Visit project ↗</a>` : ''}</div></div></article>`).join('')
-      : `<div class="empty">${SPROUT_SMALL}<div><h2>Nothing here yet.</h2><p>Add a project to data/works.json.</p></div></div>`;
+    const live = works.filter(w => w.status === 'Live'), wip = works.filter(w => w.status !== 'Live');
+    const stat = $('[data-stat]'); if (stat) stat.textContent = `${live.length} live, ${wip.length} in progress`;
+    const cover = w => w.image ? `<div class="cover" style="background:${w.bg}"><img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" style="width:100%;height:100%;object-fit:${w.fit}"></div>`
+      : (() => { const p = w.palette, bg = p[0], ink = p.slice(1).reduce((b, c) => contrast(c, bg) > contrast(b, bg) ? c : b, p[1] || '#022016'), acc = p[2] || ink, acc2 = p[3] || acc;
+        return `<div class="cover" style="background:${bg}"><i style="left:8%;top:14%;width:40%;height:9%;background:${ink}"></i><i style="left:8%;top:28%;width:26%;height:5%;background:${ink};opacity:.45"></i>
+        <i style="left:8%;top:44%;width:52%;height:42%;background:${acc}"></i><i style="right:8%;top:20%;width:24%;height:66%;background:${acc2};border-radius:12px"></i></div>`; })();
+    const row = w => `<article class="work">${cover(w)}<div>
+      <span class="mono">${esc([w.type, w.year].filter(Boolean).join(' / '))}</span>
+      <h2>${esc(w.title)}</h2><span class="mono">${esc([w.subtitle, w.role].filter(Boolean).join(' / '))}</span>
+      ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}<span class="mono">${esc(w.tags.join(', '))}</span>
+      <div class="btns">${w.links.map((l, i) => `<a class="btn${i === 0 ? ' dark' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div></div></article>`;
+    const tile = w => `<figure class="wip">${cover(w)}<figcaption><h3>${esc(w.title)}</h3><span class="mono">${esc([w.type, 'In progress'].filter(Boolean).join(' / '))}</span></figcaption></figure>`;
+    $('[data-works]').innerHTML = (live.length ? live.map(row).join('') : '') +
+      (wip.length ? `<div class="subhead"><h2>In progress</h2><span class="mono">${wip.length}</span></div><div class="wips">${wip.map(tile).join('')}</div>` : '') ||
+      `<div class="empty">${SPROUT_SMALL}<div><h2>Nothing here yet.</h2><p>Add a project to data/works.json.</p></div></div>`;
   }
 
   // ---------- boot ----------
