@@ -323,7 +323,7 @@
   // Floating preview window. A work's `preview` lists panes: images, web or pdf.
   const IMG = /^assets\/[\w\-\/.]+\.(jpe?g|png|webp)$/i;
   const PDF = /^assets\/[\w\-\/.]+\.pdf$/i;
-  const PANE_LABEL = { images: 'Pictures', web: 'Live site', pdf: 'PDF' };
+  const PANE_LABEL = { about: 'About', images: 'Pictures', web: 'Live site', pdf: 'PDF' };
   function normPane(p) {
     p = (p && typeof p === 'object') ? p : {};
     const label = (typeof p.label === 'string' && p.label.trim()) || PANE_LABEL[p.type];
@@ -331,6 +331,13 @@
     if (p.type === 'web') { const url = safeUrl(p.url); return url ? { type: 'web', label, url, phone: p.phone === true } : null; }
     if (p.type === 'pdf') { const url = typeof p.src === 'string' && PDF.test(p.src) ? p.src : safeUrl(p.src); return url ? { type: 'pdf', label, url } : null; }
     return null;
+  }
+  function aboutPane(w) {
+    const facts = [['When', w.period || w.year], ['Role', w.role], ['Skills', w.tags.join(', ')]].filter(f => f[1]);
+    return `<div class="pvw-about"><p class="lead">${esc(w.summary)}</p>
+      <dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${w.notes.length ? `<div class="notes">${w.notes.map(n => `<section><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></section>`).join('')}</div>` : ''}
+      ${w.links.length > 1 ? `<div class="btns">${w.links.slice(1).map(l => `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>` : ''}</div>`;
   }
   function openPreview(w) {
     const d = document.createElement('dialog');
@@ -340,9 +347,9 @@
       <div class="pvw-foot">${w.preview.length > 1 ? `<div class="pvw-tabs">${w.preview.map((p, i) => `<button data-pane="${i}">${esc(p.label)}</button>`).join('')}</div>` : ''}<a class="btn dark" target="_blank" rel="noopener"></a></div>`;
     const body = $('.pvw-body', d), open = $('.pvw-foot .btn', d);
     const show = i => {
-      const p = w.preview[i], link = p.type === 'images' ? w.links[0] : { label: p.type === 'pdf' ? 'Open PDF' : 'Open in new tab', url: p.url };
+      const p = w.preview[i], link = p.type === 'images' || p.type === 'about' ? w.links[0] : { label: p.type === 'pdf' ? 'Open PDF' : 'Open in new tab', url: p.url };
       d.querySelectorAll('[data-pane]').forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
-      body.innerHTML = p.type === 'images'
+      body.innerHTML = p.type === 'about' ? aboutPane(w) : p.type === 'images'
         ? `<div class="pvw-pics${p.src.length === 1 ? ' one' : ''}">${p.src.map((s, n) => `<img src="${esc(s)}" alt="${esc(w.title)}, picture ${n + 1} of ${p.src.length}">`).join('')}</div>`
         : `<iframe class="${p.phone ? 'pvw-phone' : ''}" src="${esc(p.url)}" title="${esc(`${w.title}: ${p.label}`)}"></iframe>`;
       body.scrollTo(0, 0);
@@ -368,26 +375,36 @@
         summary: typeof w.summary === 'string' ? w.summary : '', tags: arr(w.tags), links,
         image: typeof w.image === 'string' && IMG.test(w.image) ? w.image : '', fit: w.fit === 'contain' ? 'contain' : 'cover',
         bg: normHex(w.bg) || '#EDEBE6', palette: pal.length ? pal : ['#EDEBE6', '#022016'],
+        featured: w.featured === true, group: typeof w.group === 'string' ? w.group : '', period: typeof w.period === 'string' ? w.period : '',
+        notes: (Array.isArray(w.notes) ? w.notes : []).filter(n => n && typeof n.title === 'string' && typeof n.text === 'string'),
         preview: (Array.isArray(w.preview) ? w.preview : []).map(normPane).filter(Boolean) };
     });
-    works.forEach(w => { if (!w.preview.length && w.image) w.preview = [{ type: 'images', label: PANE_LABEL.images, src: [w.image] }]; });
-    const live = works.filter(w => w.status === 'Live'), wip = works.filter(w => w.status !== 'Live');
-    const stat = $('[data-stat]'); if (stat) stat.textContent = `${live.length} live, ${wip.length} in progress`;
+    works.forEach(w => { if (!w.preview.length && w.image) w.preview = [{ type: 'images', label: PANE_LABEL.images, src: [w.image] }]; if (w.summary) w.preview.unshift({ type: 'about', label: PANE_LABEL.about }); });
+    const picked = works.filter(w => w.featured), more = works.filter(w => !w.featured && w.status === 'Live'), wip = works.filter(w => !w.featured && w.status !== 'Live');
+    const stat = $('[data-stat]'); if (stat) stat.textContent = `${picked.length} selected, ${more.length + wip.length} more`;
     const cover = w => w.image ? `<div class="cover" style="background:${w.bg}"><img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" style="width:100%;height:100%;object-fit:${w.fit}"></div>`
       : (() => { const p = w.palette, bg = p[0], ink = p.slice(1).reduce((b, c) => contrast(c, bg) > contrast(b, bg) ? c : b, p[1] || '#022016'), acc = p[2] || ink, acc2 = p[3] || acc;
         return `<div class="cover" style="background:${bg}"><i style="left:8%;top:14%;width:40%;height:9%;background:${ink}"></i><i style="left:8%;top:28%;width:26%;height:5%;background:${ink};opacity:.45"></i>
         <i style="left:8%;top:44%;width:52%;height:42%;background:${acc}"></i><i style="right:8%;top:20%;width:24%;height:66%;background:${acc2};border-radius:12px"></i></div>`; })();
     const opener = w => w.preview.length ? `<button class="peek" data-peek="${works.indexOf(w)}" aria-label="Preview ${esc(w.title)}">${cover(w)}<span class="peek-tag">Preview</span></button>` : cover(w);
-    const row = w => `<article class="work">${opener(w)}<div>
-      <span class="mono">${esc([w.type, w.year].filter(Boolean).join(' / '))}</span>
-      <h2${w.title.length > 10 ? ' class="long"' : ''}>${esc(w.title)}</h2><span class="mono">${esc([w.subtitle, w.role].filter(Boolean).join(' / '))}</span>
-      ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}<span class="mono">${esc(w.tags.join(', '))}</span>
-      <div class="btns">${w.links.map((l, i) => `<a class="btn${i === 0 ? ' dark' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div></div></article>`;
-    const tile = w => `<figure class="wip">${opener(w)}<figcaption><h3>${esc(w.title)}</h3><span class="mono">${esc([w.type, 'In progress'].filter(Boolean).join(' / '))}</span></figcaption></figure>`;
-    $('[data-works]').innerHTML = (live.length ? live.map(row).join('') : '') +
-      (wip.length ? `<div class="subhead"><h2>In progress</h2><span class="mono">${wip.length}</span></div><div class="wips">${wip.map(tile).join('')}</div>` : '') ||
+    const card = w => `<article class="pick" data-peek="${works.indexOf(w)}" data-group="${esc(w.group)}">${opener(w)}
+      <span class="mono">${esc([w.type, w.period || w.year, w.status === 'In progress' ? 'In progress' : ''].filter(Boolean).join(' / '))}</span><h2>${esc(w.title)}</h2><p>${esc(w.subtitle)}</p></article>`;
+    const tile = w => `<figure class="wip"${w.preview.length ? ` data-peek="${works.indexOf(w)}"` : ''}>${opener(w)}<figcaption><h3>${esc(w.title)}</h3><span class="mono">${esc([w.type, w.status === 'Live' ? w.year : 'In progress'].filter(Boolean).join(' / '))}</span></figcaption></figure>`;
+    const block = (name, list) => list.length ? `<div class="subhead"><h2>${name}</h2><span class="mono">${list.length}</span></div><div class="wips">${list.map(tile).join('')}</div>` : '';
+    const groups = [...new Set(picked.map(w => w.group).filter(Boolean))];
+    const box = $('[data-works]');
+    box.innerHTML = (groups.length > 1 ? `<div class="picktabs" role="group" aria-label="Filter selected works">${['', ...groups].map(g => `<button data-pick="${esc(g)}" aria-pressed="${g === ''}">${esc(g || 'All')} <span>${g ? picked.filter(w => w.group === g).length : picked.length}</span></button>`).join('')}</div>` : '') +
+      (picked.length ? `<div class="picks">${picked.map(card).join('')}</div>` : '') + block('More works', more) + block('In progress', wip) ||
       `<div class="empty">${SPROUT_SMALL}<div><h2>Nothing here yet.</h2><p>Add a project to data/works.json.</p></div></div>`;
-    $('[data-works]').addEventListener('click', e => { const b = e.target.closest('[data-peek]'); if (b) openPreview(works[+b.dataset.peek]); });
+    box.addEventListener('click', e => {
+      const t = e.target.closest('[data-pick]');
+      if (t) {
+        box.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', String(b === t)));
+        box.querySelectorAll('.pick').forEach(c => { c.hidden = !!t.dataset.pick && c.dataset.group !== t.dataset.pick; });
+        return;
+      }
+      const b = e.target.closest('[data-peek]'), w = b && works[+b.dataset.peek]; if (w && w.preview.length) openPreview(w);
+    });
   }
 
   // ---------- boot ----------

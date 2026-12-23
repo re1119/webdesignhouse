@@ -1,5 +1,780 @@
 [
   {
+    "id": "reyourpaypay",
+    "title": "RepayPay",
+    "subtitle": "Trip splitting and bookkeeping app",
+    "type": "Web app",
+    "status": "In progress",
+    "featured": true,
+    "group": "Design and web",
+    "year": 2026,
+    "period": "Nov – Dec 2026",
+    "role": "Product planning and interface design, built with AI",
+    "summary": "Who paid, who owes whom, and one place to settle it after a trip with friends.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Splitting, currencies, a personal ledger and card matching all wanted to be in version one. That was too much to build at once."
+      },
+      {
+        "title": "What I changed",
+        "text": "I split it into five stages and started with group splitting and settling up. The group page keeps only entries, balances and export."
+      },
+      {
+        "title": "Now",
+        "text": "Design system with 10 text styles is done in Figma. The first version is planned as 10 screens."
+      }
+    ],
+    "tags": [
+      "App",
+      "Design system",
+      "Figma"
+    ],
+    "links": [],
+    "image": "assets/works/repaypay-cover.jpg",
+    "fit": "cover",
+    "bg": "#F7F7F7",
+    "palette": [
+      "#F7F7F7",
+      "#022016"
+    ],
+    "preview": [
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/repaypay.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yiyi",
+    "title": "衣衣不捨",
+    "subtitle": "輕鬆買: a second-hand clothing app",
+    "type": "App prototype",
+    "status": "Live",
+    "featured": true,
+    "group": "Design and web",
+    "year": 2026,
+    "period": "Nov – Dec 2026",
+    "role": "UI design and prototype; front end by a teammate",
+    "summary": "Give clothes away, collect points and follow where they go, in one flow. A class concept project, not an official HARD OFF site.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Edits on one screen did not carry over to the others, and buttons in the prototype led nowhere."
+      },
+      {
+        "title": "What I changed",
+        "text": "I stopped editing page by page, turned repeated parts into components, then checked every link in the prototype."
+      },
+      {
+        "title": "Result",
+        "text": "Selected as one of four groups for the LIS'em Award 2026 Group Expo. Visitors found the screens clear and asked for a simpler explanation of how points are earned."
+      }
+    ],
+    "tags": [
+      "App prototype",
+      "Figma"
+    ],
+    "links": [
+      {
+        "label": "Open prototype",
+        "url": "https://yiyi-iyhspakp.pages.dev/"
+      }
+    ],
+    "image": "assets/works/yiyi/cover.jpg",
+    "fit": "cover",
+    "bg": "#E8EBF3",
+    "palette": [
+      "#E8EBF3",
+      "#022016"
+    ],
+    "preview": [
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/yiyi/mission.jpg",
+          "assets/works/yiyi/mission-done.jpg",
+          "assets/works/yiyi/points.jpg",
+          "assets/works/yiyi/reserved.jpg",
+          "assets/works/yiyi/reserve-confirm.jpg",
+          "assets/works/yiyi/staff-pick.jpg"
+        ]
+      },
+      {
+        "type": "web",
+        "label": "Live site",
+        "url": "https://yiyi-iyhspakp.pages.dev/",
+        "phone": true
+      }
+    ]
+  },
+  {
+    "id": "gewumou",
+    "title": "歌舞某：那些年錯過的歌舞記憶",
+    "subtitle": "A digital collection of 70 musical films",
+    "type": "Digital library",
+    "status": "Live",
+    "featured": true,
+    "group": "Design and web",
+    "year": 2026,
+    "period": "Nov – Dec 2026",
+    "role": "Catalogued 14 films, led site UI/UX and quality checks; team of five",
+    "summary": "Find a film by mood, music style or how the dancing moves the story, even when you cannot remember its title.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Choosing United Kingdom returned one film, because \"US, UK\" was stored as a single value."
+      },
+      {
+        "title": "What I changed",
+        "text": "I clicked through every filter and tested real search scenarios. Splitting the values brought the UK result from 1 to 10."
+      },
+      {
+        "title": "Learned",
+        "text": "Consistent cataloguing decides how good a search can be. Six rounds of changes made the pages one system."
+      }
+    ],
+    "tags": [
+      "Metadata",
+      "Faceted search",
+      "WordPress"
+    ],
+    "links": [
+      {
+        "label": "Visit site",
+        "url": "https://wp.lis.ntu.edu.tw/~ir11502/"
+      }
+    ],
+    "image": "assets/works/gewumou.jpg",
+    "fit": "cover",
+    "bg": "#641F2B",
+    "palette": [
+      "#641F2B",
+      "#022016"
+    ],
+    "preview": [
+      {
+        "type": "web",
+        "label": "Live site",
+        "url": "https://wp.lis.ntu.edu.tw/~ir11502/"
+      },
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/gewumou.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stamps",
+    "title": "方寸之間的保育",
+    "subtitle": "Family stamps of animals and plants",
+    "type": "Digital library",
+    "status": "Live",
+    "featured": true,
+    "group": "Design and web",
+    "year": 2026,
+    "period": "Sep – Dec 2026",
+    "role": "Selected and digitised stamps, catalogued, fixed and tested search; team of five",
+    "summary": "A family stamp album turned into an online collection, where one stamp leads to a piece of conservation history.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Searching for 轉折期 returned nothing, although the stamps were in the database."
+      },
+      {
+        "title": "What I changed",
+        "text": "Search now matches the whole field. The same query went from 0 to 34 records, and I checked other queries against known answers."
+      },
+      {
+        "title": "Scale",
+        "text": "36 sets, 117 records, 7 conservation-status collections and 5 online exhibitions, built with Omeka."
+      }
+    ],
+    "tags": [
+      "Digitisation",
+      "Metadata",
+      "Omeka"
+    ],
+    "links": [
+      {
+        "label": "Visit site",
+        "url": "https://natureconservationstamps.omeka.net/"
+      }
+    ],
+    "image": "assets/works/stamps.jpg",
+    "fit": "cover",
+    "bg": "#0B6E8E",
+    "palette": [
+      "#0B6E8E",
+      "#022016"
+    ],
+    "preview": [
+      {
+        "type": "web",
+        "label": "Live site",
+        "url": "https://natureconservationstamps.omeka.net/"
+      },
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/stamps.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "noicenocow",
+    "title": "冰上沒有牛",
+    "subtitle": "A Nordic book fair with a web quest",
+    "type": "Exhibition and web game",
+    "status": "Live",
+    "featured": true,
+    "group": "Design and web",
+    "year": 2026,
+    "period": "Sep – Dec 2026",
+    "role": "Exhibition flow, web quest and visitor survey; team of six",
+    "summary": "Fifteen books on one glass table, tied together by a mobile quest: find an elf, read a page, answer to unlock it.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Visitors were not sure where to start, and animations failed to load on slow connections."
+      },
+      {
+        "title": "What I changed",
+        "text": "I compressed the assets to cut the waiting time, and noted a clearer entrance for next time."
+      },
+      {
+        "title": "Result",
+        "text": "21 survey replies, 4.71 out of 5 on average. 62% chose the quest as their favourite part."
+      }
+    ],
+    "tags": [
+      "Exhibition",
+      "Mobile web",
+      "Game"
+    ],
+    "links": [
+      {
+        "label": "Play it",
+        "url": "https://re1119.github.io/lis_noicenocow.2026/"
+      }
+    ],
+    "image": "assets/works/noicenocow.jpg",
+    "fit": "contain",
+    "bg": "#1F2533",
+    "palette": [
+      "#1F2533",
+      "#022016"
+    ],
+    "preview": [
+      {
+        "type": "web",
+        "label": "Live site",
+        "url": "https://re1119.github.io/lis_noicenocow.2026/",
+        "phone": true
+      },
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/noicenocow.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bordeaux",
+    "title": "Bordeaux Fête le Vin",
+    "subtitle": "A wine festival website",
+    "type": "Interface design",
+    "status": "Live",
+    "featured": true,
+    "group": "Design and web",
+    "year": 2025,
+    "period": "Dec 2025",
+    "role": "Solo design",
+    "summary": "Six screens that take a visitor from the festival story to the wine list and a booked table.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Static screens could not show what happens when someone picks a booking option."
+      },
+      {
+        "title": "What I changed",
+        "text": "I used Figma variants for the booking states and made every item in the navigation clickable."
+      },
+      {
+        "title": "Type",
+        "text": "Forum and Playfair for a sense of history, Montserrat for reading."
+      }
+    ],
+    "tags": [
+      "Interface",
+      "Figma"
+    ],
+    "links": [],
+    "image": "assets/works/bordeaux/cover.jpg",
+    "fit": "cover",
+    "bg": "#050505",
+    "palette": [
+      "#050505",
+      "#022016"
+    ],
+    "preview": [
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/bordeaux/cover.jpg",
+          "assets/works/bordeaux/02.jpg",
+          "assets/works/bordeaux/03.jpg",
+          "assets/works/bordeaux/04.jpg",
+          "assets/works/bordeaux/05.jpg",
+          "assets/works/bordeaux/06.jpg",
+          "assets/works/bordeaux/07.jpg",
+          "assets/works/bordeaux/08.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foollong",
+    "title": "漁人祭 Fool Long Fest 2026",
+    "subtitle": "Music festival identity",
+    "type": "Visual identity",
+    "status": "Live",
+    "featured": true,
+    "group": "Design and web",
+    "year": 2026,
+    "period": "May – Jun 2026",
+    "role": "Solo design",
+    "summary": "A poster, stickers, a towel and a cup carrier for an imagined music festival, all speaking the same visual language.",
+    "notes": [
+      {
+        "title": "Idea",
+        "text": "The spirit of fishermen: an island's resilience, free souls and the energy of street life."
+      },
+      {
+        "title": "Problem",
+        "text": "The towel started with an orange gradient that did not match the flat colours of everything else."
+      },
+      {
+        "title": "What I changed",
+        "text": "I redrew it in three flat colours with a halftone, so it shares the print texture of the poster."
+      }
+    ],
+    "tags": [
+      "Identity",
+      "Poster",
+      "Merchandise"
+    ],
+    "links": [],
+    "image": "assets/works/foollong/cover.jpg",
+    "fit": "cover",
+    "bg": "#4F5866",
+    "palette": [
+      "#4F5866",
+      "#022016"
+    ],
+    "preview": [
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/foollong/10.jpg",
+          "assets/works/foollong/05.jpg",
+          "assets/works/foollong/06.jpg",
+          "assets/works/foollong/07.jpg",
+          "assets/works/foollong/08.jpg",
+          "assets/works/foollong/09.jpg",
+          "assets/works/foollong/02.jpg",
+          "assets/works/foollong/03.jpg",
+          "assets/works/foollong/04.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fashion-rag",
+    "title": "服飾社群輿情問答系統",
+    "subtitle": "Fashion talk, answered with sources",
+    "type": "Text mining",
+    "status": "Live",
+    "featured": true,
+    "group": "Research",
+    "year": 2026,
+    "period": "Mar – Jun 2026",
+    "role": "Two-person team",
+    "summary": "A question-answering system built on 2,501 Reddit comments about the 2018 Met Gala. It cites its sources and declines questions outside the data.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Vague words and celebrity names filled the topic model, so the topics looked alike."
+      },
+      {
+        "title": "What I changed",
+        "text": "A custom stop-word list made five topics readable. A guard now refuses questions the data cannot answer."
+      },
+      {
+        "title": "Learned",
+        "text": "When the planned source did not work, changing the question was better than forcing the data."
+      }
+    ],
+    "tags": [
+      "LDA",
+      "RAG",
+      "Python"
+    ],
+    "links": [],
+    "image": "assets/works/fashion-rag.jpg",
+    "fit": "cover",
+    "bg": "#22223B",
+    "palette": [
+      "#22223B",
+      "#022016"
+    ],
+    "preview": []
+  },
+  {
+    "id": "green-corridor",
+    "title": "以低干擾參與式感測建構城市綠色廊道",
+    "subtitle": "RuNTU and a citizen-science research proposal",
+    "type": "Research proposal",
+    "status": "Live",
+    "featured": true,
+    "group": "Research",
+    "year": 2026,
+    "period": "May – Jun 2026",
+    "role": "Proposal co-written by two; prototype by a team of five",
+    "summary": "Runners report path conditions without breaking their run, and the reports add up to data about a city's green corridors.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Reports gather on popular routes, and filling in a form interrupts a run."
+      },
+      {
+        "title": "What I changed",
+        "text": "Very few actions while moving, details added after stopping, and small tasks that lead people to quieter paths."
+      },
+      {
+        "title": "Now",
+        "text": "The class prototype was made in Glide and is kept as screenshots. The study area grew from the NTU campus to Taipei City."
+      }
+    ],
+    "tags": [
+      "Citizen science",
+      "Interaction design"
+    ],
+    "links": [],
+    "image": "assets/works/runtu/home.jpg",
+    "fit": "contain",
+    "bg": "#6F9F57",
+    "palette": [
+      "#6F9F57",
+      "#022016"
+    ],
+    "preview": [
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/runtu/home.jpg",
+          "assets/works/runtu/spot.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lativet",
+    "title": "LATIVET",
+    "subtitle": "A tracheal stent for dogs",
+    "type": "Startup pitch",
+    "status": "Live",
+    "featured": true,
+    "group": "Research",
+    "year": 2026,
+    "period": "Sep – Dec 2026",
+    "role": "Member of a five-person cross-department team",
+    "summary": "A class startup proposal: a laser-cut nitinol stent meant to reduce complications after treating a collapsed trachea in small dogs.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "We assumed vets wanted custom stents delivered within 48 to 72 hours."
+      },
+      {
+        "title": "What we changed",
+        "text": "Interviews with three vets proved us wrong, so the pitch moved to fewer complications, with assessment before surgery."
+      },
+      {
+        "title": "Learned",
+        "text": "AI-simulated interviews overestimated yearly use by almost ten times. They help prepare questions, not replace people."
+      }
+    ],
+    "tags": [
+      "Customer interviews",
+      "Business model"
+    ],
+    "links": [],
+    "image": "assets/works/lativet.jpg",
+    "fit": "cover",
+    "bg": "#DCE6E4",
+    "palette": [
+      "#DCE6E4",
+      "#022016"
+    ],
+    "preview": []
+  },
+  {
+    "id": "wind-wishes-system",
+    "title": "接住給風的願望",
+    "subtitle": "Service design for cross-border students",
+    "type": "Essay",
+    "status": "Live",
+    "featured": true,
+    "group": "Research",
+    "year": 2026,
+    "period": "Jan – Mar 2026",
+    "role": "Sole author",
+    "summary": "Enrolling at a Chinese school in northern Thailand, read as a user journey, to see where cross-border students get stuck.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Families rely on word of mouth and few multilingual guides. Teachers answer the same questions one by one."
+      },
+      {
+        "title": "What I proposed",
+        "text": "Three directions for a better registration flow, separate from what only law and nationality can solve."
+      },
+      {
+        "title": "Next",
+        "text": "The ideas have not been prototyped yet. A one-page multilingual guide would be the first test."
+      }
+    ],
+    "tags": [
+      "User journey",
+      "Information architecture"
+    ],
+    "links": [],
+    "image": "assets/works/wind-wishes-system.jpg",
+    "fit": "cover",
+    "bg": "#CFE0C3",
+    "palette": [
+      "#CFE0C3",
+      "#022016"
+    ],
+    "preview": []
+  },
+  {
+    "id": "windy-wishes",
+    "title": "給風的願望 Windy Wishes",
+    "subtitle": "A Mandarin lesson in northern Thailand",
+    "type": "Teaching",
+    "status": "Live",
+    "featured": true,
+    "group": "Service and events",
+    "year": 2026,
+    "period": "Nov 2025 – Mar 2026",
+    "role": "Lesson design and teaching, activity host and flow planning",
+    "summary": "Eighteen students write a wish in Chinese and fold it into a pinwheel, so a sentence pattern becomes something worth saying.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "For students who cross a border to study, a wish can be a heavy subject. It could not be treated as a simple exercise."
+      },
+      {
+        "title": "What I changed",
+        "text": "Three reviews before departure, with the lesson revised after each one."
+      },
+      {
+        "title": "Learned",
+        "text": "A language exercise needs something people actually want to say."
+      }
+    ],
+    "tags": [
+      "Lesson design",
+      "Hosting"
+    ],
+    "links": [],
+    "image": "assets/works/windy-wishes.jpg",
+    "fit": "cover",
+    "bg": "#BFDCEB",
+    "palette": [
+      "#BFDCEB",
+      "#022016"
+    ],
+    "preview": []
+  },
+  {
+    "id": "lanyu",
+    "title": "蘭嶼服務隊第 24 屆",
+    "subtitle": "Camp and library service on Lanyu",
+    "type": "Service",
+    "status": "Live",
+    "featured": true,
+    "group": "Service and events",
+    "year": 2026,
+    "period": "Jan – Jul 2026",
+    "role": "Officer and camp lead",
+    "summary": "My second year on the island. I led the return of a school camp that had not run for several terms.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "The last two teams focused on the library, so there was no camp plan to inherit."
+      },
+      {
+        "title": "What I changed",
+        "text": "Three trial lessons, each followed by a review. Separate activities became one full day with a shared theme."
+      },
+      {
+        "title": "Learned",
+        "text": "Decide what the children should take home, then work back to the rules of the game."
+      }
+    ],
+    "tags": [
+      "Lesson design",
+      "Team lead",
+      "Library service"
+    ],
+    "links": [],
+    "image": "assets/works/lanyu.jpg",
+    "fit": "cover",
+    "bg": "#F6E7D0",
+    "palette": [
+      "#F6E7D0",
+      "#022016"
+    ],
+    "preview": []
+  },
+  {
+    "id": "vellichor",
+    "title": "圖資之夜 Vellichor",
+    "subtitle": "A department night about old book stalls",
+    "type": "Event",
+    "status": "Live",
+    "featured": true,
+    "group": "Service and events",
+    "year": 2026,
+    "period": "Dec 2025 – Apr 2026",
+    "role": "One of two lead organisers, sponsor copy, performer in three acts",
+    "summary": "Fifteen acts, fourteen interludes and four prize draws, held together by the smell of old books.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "At the start, only 4 people were sure they would perform, while 13 were ready to help organise."
+      },
+      {
+        "title": "What we changed",
+        "text": "We scored willingness before deciding whether to run it and how big it should be, then set two rehearsal reviews."
+      },
+      {
+        "title": "Learned",
+        "text": "Written rules for doors, waiting and scene changes let everyone know their next step."
+      }
+    ],
+    "tags": [
+      "Event planning",
+      "Leadership",
+      "Writing"
+    ],
+    "links": [],
+    "image": "assets/works/vellichor.jpg",
+    "fit": "cover",
+    "bg": "#2A1D18",
+    "palette": [
+      "#2A1D18",
+      "#022016"
+    ],
+    "preview": []
+  },
+  {
+    "id": "orientation-camp",
+    "title": "五系聯合迎新宿營",
+    "subtitle": "Orientation camp for five departments",
+    "type": "Event",
+    "status": "Live",
+    "featured": true,
+    "group": "Service and events",
+    "year": 2026,
+    "period": "Jul – Sep 2026",
+    "role": "Lead organiser for Library and Information Science",
+    "summary": "Three days and two nights planned for 151 people, so new students could meet other departments before term began.",
+    "notes": [
+      {
+        "title": "Challenge",
+        "text": "Bring each small team closer without breaking the immersive story."
+      },
+      {
+        "title": "What we planned",
+        "text": "Senior students joined the teams as undercover first-years to help the mood along."
+      },
+      {
+        "title": "Learned",
+        "text": "Safety belongs in the schedule: roll calls, a rain plan, medical contacts and no forced drinking."
+      }
+    ],
+    "tags": [
+      "Event planning",
+      "Cross-team work"
+    ],
+    "links": [],
+    "image": "assets/works/orientation-camp.jpg",
+    "fit": "cover",
+    "bg": "#14213D",
+    "palette": [
+      "#14213D",
+      "#022016"
+    ],
+    "preview": []
+  },
+  {
+    "id": "b15-association",
+    "title": "B15 系學會發表會",
+    "subtitle": "Introducing the student association",
+    "type": "Talk",
+    "status": "Live",
+    "featured": true,
+    "group": "Service and events",
+    "year": 2026,
+    "period": "Sep 2026",
+    "role": "President of the student association, slides",
+    "summary": "A 56-page talk that shows new students what the association does, where the fee goes and how to book a room.",
+    "notes": [
+      {
+        "title": "Problem",
+        "text": "Five teams, a membership fee and a booking system are a lot to take in at a first meeting."
+      },
+      {
+        "title": "What I did",
+        "text": "I put rules, costs and requests in the order a new student would ask about them."
+      },
+      {
+        "title": "Learned",
+        "text": "The year before I ran single events. This time I had to answer for the whole organisation."
+      }
+    ],
+    "tags": [
+      "Leadership",
+      "Slides"
+    ],
+    "links": [],
+    "image": "assets/works/b15-association.jpg",
+    "fit": "cover",
+    "bg": "#F7E9DD",
+    "palette": [
+      "#F7E9DD",
+      "#022016"
+    ],
+    "preview": []
+  },
+  {
     "id": "ntulissa",
     "title": "臺大圖資系學會官網",
     "subtitle": "NTU LIS Student Association",
@@ -24,96 +799,6 @@
     "palette": [
       "#000000",
       "#FFFFFF"
-    ]
-  },
-  {
-    "id": "noicenocow",
-    "title": "冰上沒有牛",
-    "subtitle": "Nordic book fair quest",
-    "type": "Mobile web game",
-    "status": "Live",
-    "year": 2026,
-    "role": "Design and build",
-    "summary": "A mobile web game for a Nordic picture-book fair: visitors find elf bookmarks in the exhibition, read a page, and answer to unlock each elf.",
-    "tags": [
-      "Mobile web",
-      "Game",
-      "Book fair"
-    ],
-    "links": [
-      {
-        "label": "Play it",
-        "url": "https://re1119.github.io/lis_noicenocow.2026/"
-      }
-    ],
-    "image": "assets/works/noicenocow.jpg",
-    "fit": "contain",
-    "bg": "#1F2533",
-    "palette": [
-      "#1F2533",
-      "#F9F6F0"
-    ],
-    "preview": [
-      {
-        "type": "web",
-        "label": "Live site",
-        "url": "https://re1119.github.io/lis_noicenocow.2026/",
-        "phone": true
-      },
-      {
-        "type": "images",
-        "label": "Pictures",
-        "src": [
-          "assets/works/noicenocow.jpg"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yiyi",
-    "title": "衣衣不捨",
-    "subtitle": "輕鬆買: a second-hand clothing app",
-    "type": "App prototype",
-    "status": "Live",
-    "year": 2026,
-    "role": "UI design and prototype; front end by a teammate",
-    "summary": "A mobile shopping prototype for second-hand clothes: browse by category, see what's newly in, follow nearby stores. A class concept project, not an official HARD OFF site.",
-    "tags": [
-      "App prototype",
-      "Figma"
-    ],
-    "links": [
-      {
-        "label": "Open prototype",
-        "url": "https://yiyi-iyhspakp.pages.dev/"
-      }
-    ],
-    "image": "assets/works/yiyi/reserved.jpg",
-    "fit": "contain",
-    "bg": "#E8EBF3",
-    "palette": [
-      "#E8EBF3",
-      "#1E3A8A"
-    ],
-    "preview": [
-      {
-        "type": "images",
-        "label": "Pictures",
-        "src": [
-          "assets/works/yiyi/mission.jpg",
-          "assets/works/yiyi/mission-done.jpg",
-          "assets/works/yiyi/points.jpg",
-          "assets/works/yiyi/reserved.jpg",
-          "assets/works/yiyi/reserve-confirm.jpg",
-          "assets/works/yiyi/staff-pick.jpg"
-        ]
-      },
-      {
-        "type": "web",
-        "label": "Live site",
-        "url": "https://yiyi-iyhspakp.pages.dev/",
-        "phone": true
-      }
     ]
   },
   {
@@ -245,29 +930,6 @@
       "#F4EFE8",
       "#2E2A27",
       "#6F9FC8",
-      "#EAE3D9"
-    ]
-  },
-  {
-    "id": "reyourpaypay",
-    "title": "記帳 App",
-    "subtitle": "reyourpaypay",
-    "type": "Web app",
-    "status": "In progress",
-    "year": 2027,
-    "role": "Design and build",
-    "summary": "",
-    "tags": [
-      "Bookkeeping"
-    ],
-    "links": [],
-    "image": "",
-    "fit": "cover",
-    "bg": "#7FA57A",
-    "palette": [
-      "#F4EFE8",
-      "#2E2A27",
-      "#7FA57A",
       "#EAE3D9"
     ]
   }
