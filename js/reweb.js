@@ -320,9 +320,44 @@
     draw();
   }
 
+  // Floating preview window. A work's `preview` lists panes: images, web or pdf.
+  const IMG = /^assets\/[\w\-\/.]+\.(jpe?g|png|webp)$/i;
+  const PDF = /^assets\/[\w\-\/.]+\.pdf$/i;
+  const PANE_LABEL = { images: 'Pictures', web: 'Live site', pdf: 'PDF' };
+  function normPane(p) {
+    p = (p && typeof p === 'object') ? p : {};
+    const label = (typeof p.label === 'string' && p.label.trim()) || PANE_LABEL[p.type];
+    if (p.type === 'images') { const src = arr(p.src).filter(s => IMG.test(s)); return src.length ? { type: 'images', label, src } : null; }
+    if (p.type === 'web') { const url = safeUrl(p.url); return url ? { type: 'web', label, url, phone: p.phone === true } : null; }
+    if (p.type === 'pdf') { const url = typeof p.src === 'string' && PDF.test(p.src) ? p.src : safeUrl(p.src); return url ? { type: 'pdf', label, url } : null; }
+    return null;
+  }
+  function openPreview(w) {
+    const d = document.createElement('dialog');
+    d.className = 'pvw'; d.setAttribute('aria-label', `Preview of ${w.title}`);
+    d.innerHTML = `<div class="pvw-top"><h2>${esc(w.title)}</h2><button class="ico" data-close aria-label="Close preview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="pvw-body" tabindex="0"></div>
+      <div class="pvw-foot">${w.preview.length > 1 ? `<div class="pvw-tabs">${w.preview.map((p, i) => `<button data-pane="${i}">${esc(p.label)}</button>`).join('')}</div>` : ''}<a class="btn dark" target="_blank" rel="noopener"></a></div>`;
+    const body = $('.pvw-body', d), open = $('.pvw-foot .btn', d);
+    const show = i => {
+      const p = w.preview[i], link = p.type === 'images' ? w.links[0] : { label: p.type === 'pdf' ? 'Open PDF' : 'Open in new tab', url: p.url };
+      d.querySelectorAll('[data-pane]').forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+      body.innerHTML = p.type === 'images'
+        ? `<div class="pvw-pics${p.src.length === 1 ? ' one' : ''}">${p.src.map((s, n) => `<img src="${esc(s)}" alt="${esc(w.title)}, picture ${n + 1} of ${p.src.length}">`).join('')}</div>`
+        : `<iframe class="${p.phone ? 'pvw-phone' : ''}" src="${esc(p.url)}" title="${esc(`${w.title}: ${p.label}`)}"></iframe>`;
+      body.scrollTo(0, 0);
+      open.hidden = !link; if (link) { open.href = link.url; open.textContent = link.label + ' ↗'; }
+    };
+    d.addEventListener('click', e => {
+      if (e.target === d || e.target.closest('[data-close]')) return d.close();
+      const t = e.target.closest('[data-pane]'); if (t) show(+t.dataset.pane);
+    });
+    d.addEventListener('close', () => { d.remove(); document.documentElement.classList.remove('pvw-on'); });
+    document.body.append(d); show(0); document.documentElement.classList.add('pvw-on'); d.showModal();
+  }
+
   async function portfolio() {
     const raw = await loadJSON('data/works.json', []);
-    const IMG = /^assets\/[\w\-\/.]+\.(jpe?g|png|webp)$/i;
     const works = (Array.isArray(raw) ? raw : []).map(w => {
       w = (w && typeof w === 'object') ? w : {};
       const pal = arr(w.palette).map(normHex).filter(Boolean);
@@ -332,23 +367,27 @@
         year: Number.isFinite(+w.year) && +w.year > 0 ? String(w.year) : '', role: typeof w.role === 'string' ? w.role : '',
         summary: typeof w.summary === 'string' ? w.summary : '', tags: arr(w.tags), links,
         image: typeof w.image === 'string' && IMG.test(w.image) ? w.image : '', fit: w.fit === 'contain' ? 'contain' : 'cover',
-        bg: normHex(w.bg) || '#EDEBE6', palette: pal.length ? pal : ['#EDEBE6', '#022016'] };
+        bg: normHex(w.bg) || '#EDEBE6', palette: pal.length ? pal : ['#EDEBE6', '#022016'],
+        preview: (Array.isArray(w.preview) ? w.preview : []).map(normPane).filter(Boolean) };
     });
+    works.forEach(w => { if (!w.preview.length && w.image) w.preview = [{ type: 'images', label: PANE_LABEL.images, src: [w.image] }]; });
     const live = works.filter(w => w.status === 'Live'), wip = works.filter(w => w.status !== 'Live');
     const stat = $('[data-stat]'); if (stat) stat.textContent = `${live.length} live, ${wip.length} in progress`;
     const cover = w => w.image ? `<div class="cover" style="background:${w.bg}"><img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy" style="width:100%;height:100%;object-fit:${w.fit}"></div>`
       : (() => { const p = w.palette, bg = p[0], ink = p.slice(1).reduce((b, c) => contrast(c, bg) > contrast(b, bg) ? c : b, p[1] || '#022016'), acc = p[2] || ink, acc2 = p[3] || acc;
         return `<div class="cover" style="background:${bg}"><i style="left:8%;top:14%;width:40%;height:9%;background:${ink}"></i><i style="left:8%;top:28%;width:26%;height:5%;background:${ink};opacity:.45"></i>
         <i style="left:8%;top:44%;width:52%;height:42%;background:${acc}"></i><i style="right:8%;top:20%;width:24%;height:66%;background:${acc2};border-radius:12px"></i></div>`; })();
-    const row = w => `<article class="work">${cover(w)}<div>
+    const opener = w => w.preview.length ? `<button class="peek" data-peek="${works.indexOf(w)}" aria-label="Preview ${esc(w.title)}">${cover(w)}<span class="peek-tag">Preview</span></button>` : cover(w);
+    const row = w => `<article class="work">${opener(w)}<div>
       <span class="mono">${esc([w.type, w.year].filter(Boolean).join(' / '))}</span>
       <h2${w.title.length > 10 ? ' class="long"' : ''}>${esc(w.title)}</h2><span class="mono">${esc([w.subtitle, w.role].filter(Boolean).join(' / '))}</span>
       ${w.summary ? `<p>${esc(w.summary)}</p>` : ''}<span class="mono">${esc(w.tags.join(', '))}</span>
       <div class="btns">${w.links.map((l, i) => `<a class="btn${i === 0 ? ' dark' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div></div></article>`;
-    const tile = w => `<figure class="wip">${cover(w)}<figcaption><h3>${esc(w.title)}</h3><span class="mono">${esc([w.type, 'In progress'].filter(Boolean).join(' / '))}</span></figcaption></figure>`;
+    const tile = w => `<figure class="wip">${opener(w)}<figcaption><h3>${esc(w.title)}</h3><span class="mono">${esc([w.type, 'In progress'].filter(Boolean).join(' / '))}</span></figcaption></figure>`;
     $('[data-works]').innerHTML = (live.length ? live.map(row).join('') : '') +
       (wip.length ? `<div class="subhead"><h2>In progress</h2><span class="mono">${wip.length}</span></div><div class="wips">${wip.map(tile).join('')}</div>` : '') ||
       `<div class="empty">${SPROUT_SMALL}<div><h2>Nothing here yet.</h2><p>Add a project to data/works.json.</p></div></div>`;
+    $('[data-works]').addEventListener('click', e => { const b = e.target.closest('[data-peek]'); if (b) openPreview(works[+b.dataset.peek]); });
   }
 
   // ---------- boot ----------

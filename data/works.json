@@ -52,6 +52,21 @@
     "palette": [
       "#1F2533",
       "#F9F6F0"
+    ],
+    "preview": [
+      {
+        "type": "web",
+        "label": "Live site",
+        "url": "https://re1119.github.io/lis_noicenocow.2026/",
+        "phone": true
+      },
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/noicenocow.jpg"
+        ]
+      }
     ]
   },
   {
@@ -61,8 +76,8 @@
     "type": "App prototype",
     "status": "Live",
     "year": 2026,
-    "role": "UI design and prototype",
-    "summary": "A mobile shopping prototype for second-hand clothes: browse by category, see what's newly in, follow nearby stores.",
+    "role": "UI design and prototype; front end by a teammate",
+    "summary": "A mobile shopping prototype for second-hand clothes: browse by category, see what's newly in, follow nearby stores. A class concept project, not an official HARD OFF site.",
     "tags": [
       "App prototype",
       "Figma"
@@ -73,12 +88,32 @@
         "url": "https://yiyi-iyhspakp.pages.dev/"
       }
     ],
-    "image": "assets/works/yiyi.jpg",
+    "image": "assets/works/yiyi/reserved.jpg",
     "fit": "contain",
     "bg": "#E8EBF3",
     "palette": [
       "#E8EBF3",
       "#1E3A8A"
+    ],
+    "preview": [
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/yiyi/mission.jpg",
+          "assets/works/yiyi/mission-done.jpg",
+          "assets/works/yiyi/points.jpg",
+          "assets/works/yiyi/reserved.jpg",
+          "assets/works/yiyi/reserve-confirm.jpg",
+          "assets/works/yiyi/staff-pick.jpg"
+        ]
+      },
+      {
+        "type": "web",
+        "label": "Live site",
+        "url": "https://yiyi-iyhspakp.pages.dev/",
+        "phone": true
+      }
     ]
   },
   {
@@ -111,6 +146,15 @@
     "palette": [
       "#F7F7F7",
       "#022016"
+    ],
+    "preview": [
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/reweb.jpg"
+        ]
+      }
     ]
   },
   {
@@ -138,6 +182,20 @@
     "palette": [
       "#151515",
       "#C77B5A"
+    ],
+    "preview": [
+      {
+        "type": "web",
+        "label": "Slides",
+        "url": "https://re1119.github.io/indocomm-B13106052/"
+      },
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/indocomm.jpg"
+        ]
+      }
     ]
   },
   {
@@ -165,6 +223,20 @@
     "palette": [
       "#B9C1CD",
       "#2F3A55"
+    ],
+    "preview": [
+      {
+        "type": "web",
+        "label": "Slides",
+        "url": "https://re1119.github.io/lissa-dec-meeting/"
+      },
+      {
+        "type": "images",
+        "label": "Pictures",
+        "src": [
+          "assets/works/lissa-dec-meeting.jpg"
+        ]
+      }
     ]
   },
   {
