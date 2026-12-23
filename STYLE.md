@@ -16,7 +16,7 @@
 |---|---|---|---|
 | 個人網站 | webdesignhouse | 陶土橘 #D9774B | （預設，不用寫） |
 | 仙台旅遊網站 | sandai-tellus-2027 | 雪地藍 #6F9FC8 | `sendai` |
-| 資訊傳播簡報 | indocomm-B13106052 | 芥末黃 #D9A93B | `infocomm` |
+| 資訊傳播簡報 | infocomm-B13106052 | 芥末黃 #D9A93B | `infocomm` |
 | 記帳 App | reyourpaypay | 抹茶綠 #7FA57A | `paypay` |
 
 在 `<html>` 加上 `data-site="sendai"` 這類設定，就會換成那個網站的主色。
