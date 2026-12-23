@@ -173,7 +173,7 @@
     "links": [
       {
         "label": "View slides",
-        "url": "https://re1119.github.io/indocomm-B13106052/"
+        "url": "https://re1119.github.io/infocomm-B13106052/"
       }
     ],
     "image": "assets/works/indocomm.jpg",
@@ -187,7 +187,7 @@
       {
         "type": "web",
         "label": "Slides",
-        "url": "https://re1119.github.io/indocomm-B13106052/"
+        "url": "https://re1119.github.io/infocomm-B13106052/"
       },
       {
         "type": "images",
@@ -223,20 +223,6 @@
     "palette": [
       "#B9C1CD",
       "#2F3A55"
-    ],
-    "preview": [
-      {
-        "type": "web",
-        "label": "Slides",
-        "url": "https://re1119.github.io/lissa-dec-meeting/"
-      },
-      {
-        "type": "images",
-        "label": "Pictures",
-        "src": [
-          "assets/works/lissa-dec-meeting.jpg"
-        ]
-      }
     ]
   },
   {
