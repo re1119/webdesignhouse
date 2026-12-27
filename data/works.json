@@ -775,33 +775,6 @@
     "preview": []
   },
   {
-    "id": "ntulissa",
-    "title": "臺大圖資系學會官網",
-    "subtitle": "NTU LIS Student Association",
-    "type": "Website",
-    "status": "Live",
-    "year": 2026,
-    "role": "Design and build",
-    "summary": "The student association's official site: announcements, event calendar, learning resources, membership and how to join.",
-    "tags": [
-      "Website",
-      "Student association"
-    ],
-    "links": [
-      {
-        "label": "Visit site",
-        "url": "https://ntulissa.com/"
-      }
-    ],
-    "image": "assets/works/ntulissa.jpg",
-    "fit": "cover",
-    "bg": "#000000",
-    "palette": [
-      "#000000",
-      "#FFFFFF"
-    ]
-  },
-  {
     "id": "reweb",
     "title": "ReWeb",
     "subtitle": "This catalog",
